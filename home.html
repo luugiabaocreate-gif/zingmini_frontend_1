@@ -3,46 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ZingMini - Trang chủ</title>
-    <link rel="stylesheet" href="style_home.css" />
+    <title>ZingMini Pro UI</title>
+    <link rel="stylesheet" href="style_home_pro.css" />
   </head>
   <body>
+    <!-- Header -->
     <header>
-      <h1>Zing<span>me</span></h1>
+      <div class="logo">Zing<span>me</span></div>
       <input type="text" placeholder="🔍 Tìm kiếm bạn bè, bài viết..." />
-      <div class="toggle-theme" id="toggleTheme">🌙</div>
+      <div class="header-right">
+        <div class="theme-toggle" id="toggleTheme">🌙</div>
+        <img src="https://i.imgur.com/H6k8pPq.png" class="avatar" alt="User" />
+      </div>
     </header>
 
-    <div class="container">
+    <div class="layout">
       <!-- Sidebar trái -->
       <aside class="sidebar-left">
         <ul id="menu">
           <li data-tab="feed" class="active">🏠 Bảng tin</li>
           <li data-tab="friends">👥 Bạn bè</li>
           <li data-tab="games">🎮 Game</li>
-          <li data-tab="memories">🕰️ Kỷ niệm</li>
           <li data-tab="market">🏪 Marketplace</li>
           <li data-tab="settings">⚙️ Cài đặt</li>
         </ul>
       </aside>
 
-      <!-- Nội dung chính -->
-      <main id="mainContent" class="feed fade"></main>
+      <!-- Nội dung giữa -->
+      <main id="mainContent" class="fade"></main>
 
       <!-- Sidebar phải -->
       <aside class="sidebar-right">
-        <div class="contacts">
-          <h4>Người liên hệ</h4>
-          <ul>
-            <li>🟢 Trung Nguyễn</li>
-            <li>🟢 Ngọc Mai</li>
-            <li>🟢 Phạm Linh</li>
-          </ul>
-        </div>
+        <h4>Người liên hệ</h4>
+        <ul>
+          <li><img src="https://i.imgur.com/fLzkfwJ.png" /> Trung Nguyễn 🟢</li>
+          <li><img src="https://i.imgur.com/5VwHXDC.png" /> Ngọc Mai 🟢</li>
+          <li><img src="https://i.imgur.com/kZ4fwzy.png" /> Tuấn Lê 🟢</li>
+        </ul>
       </aside>
     </div>
 
-    <footer>© 2025 ZingMini - Kết nối cảm xúc</footer>
-    <script src="script_home.js"></script>
+    <!-- Popup đăng bài -->
+    <div id="postModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Tạo bài viết</h3>
+        <textarea id="postText" placeholder="Bạn đang nghĩ gì?"></textarea>
+        <button id="postBtn">Đăng</button>
+        <button id="closeModal">Đóng</button>
+      </div>
+    </div>
+
+    <footer>© 2025 ZingMini Pro UI - Thêm bạn thêm vui 💜</footer>
+    <script src="script_home_pro.js"></script>
   </body>
 </html>
