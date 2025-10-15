@@ -9,42 +9,27 @@
   <body>
     <header>
       <h1>Zing<span>me</span></h1>
-      <input type="text" placeholder="Tìm kiếm bạn bè, bài viết..." />
+      <input type="text" placeholder="🔍 Tìm kiếm bạn bè, bài viết..." />
     </header>
 
     <div class="container">
-      <!-- Cột trái -->
+      <!-- Sidebar trái -->
       <aside class="sidebar-left">
-        <ul>
-          <li>👥 Bạn bè</li>
-          <li>📄 Đã lưu</li>
-          <li>🎞️ Kỷ niệm</li>
-          <li>👨‍👩‍👧‍👦 Nhóm</li>
-          <li>🏪 Marketplace</li>
-          <li>⚙️ Cài đặt</li>
+        <ul id="menu">
+          <li data-tab="feed" class="active">🏠 Bảng tin</li>
+          <li data-tab="friends">👥 Bạn bè</li>
+          <li data-tab="games">🎮 Game</li>
+          <li data-tab="memories">🕰️ Kỷ niệm</li>
+          <li data-tab="market">🏪 Marketplace</li>
+          <li data-tab="settings">⚙️ Cài đặt</li>
         </ul>
       </aside>
 
-      <!-- Newsfeed giữa -->
-      <main class="feed">
-        <div class="create-post">
-          <input type="text" id="status" placeholder="Bạn đang nghĩ gì?" />
-          <div class="actions">
-            <button id="addPost">📸 Ảnh/Video</button>
-            <button>😊 Cảm xúc</button>
-          </div>
-        </div>
+      <!-- Vùng nội dung -->
+      <main id="mainContent" class="feed"></main>
 
-        <div id="postsContainer"></div>
-      </main>
-
-      <!-- Cột phải -->
+      <!-- Sidebar phải -->
       <aside class="sidebar-right">
-        <div class="sponsor">
-          <h4>Được tài trợ</h4>
-          <img src="https://i.imgur.com/8RjR7tJ.jpg" alt="Quảng cáo" />
-        </div>
-
         <div class="contacts">
           <h4>Người liên hệ</h4>
           <ul>
