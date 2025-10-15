@@ -2,7 +2,7 @@
 const API =
   window.location.hostname === "localhost"
     ? "http://localhost:5000"
-    : "https://zingme-backend.onrender.com/"; // URL Render của bạn
+    : "https://zingme-backend-3.onrender.com/"; // URL Render của bạn
 // backend địa phương
 // trạng thái client
 let currentUser = null;
