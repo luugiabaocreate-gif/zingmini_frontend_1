@@ -1,33 +1,57 @@
+:root {
+  --bg: #f0f2f5;
+  --text: #1c1e21;
+  --card: #fff;
+  --accent: #1877f2;
+}
+body.dark {
+  --bg: #18191a;
+  --text: #e4e6eb;
+  --card: #242526;
+  --accent: #3a86ff;
+}
+
 body {
   margin: 0;
   font-family: "Segoe UI", sans-serif;
-  background-color: #f0f2f5;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background 0.4s, color 0.4s;
 }
 
+/* Header */
 header {
-  background-color: white;
+  background-color: var(--card);
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 10px 30px;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1);
   position: sticky;
   top: 0;
+  z-index: 10;
+  transition: background 0.4s;
 }
 header h1 {
   font-size: 28px;
-  color: #1877f2;
+  color: var(--accent);
 }
-header h1 span {
-  color: #f02849;
-}
+header h1 span { color: #f02849; }
 header input {
   width: 300px;
   border-radius: 20px;
   padding: 8px 12px;
   border: 1px solid #ccc;
 }
+.toggle-theme {
+  font-size: 22px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.3s;
+}
+.toggle-theme:hover { transform: scale(1.2); }
 
+/* Layout */
 .container {
   display: grid;
   grid-template-columns: 240px 1fr 240px;
@@ -35,34 +59,72 @@ header input {
   padding: 20px 40px;
 }
 
-.sidebar-left ul {
-  list-style: none;
-  padding: 0;
-}
+.sidebar-left ul { list-style: none; padding: 0; }
 .sidebar-left li {
   padding: 10px;
   border-radius: 8px;
   cursor: pointer;
   transition: 0.2s;
 }
-.sidebar-left li.active,
-.sidebar-left li:hover {
+.sidebar-left li.active, .sidebar-left li:hover {
   background: #e7f3ff;
-  color: #1877f2;
+  color: var(--accent);
   font-weight: bold;
 }
 
 .sidebar-right {
-  background: #fff;
+  background: var(--card);
   border-radius: 12px;
   padding: 15px;
   height: fit-content;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
 .feed {
-  background: #fff;
+  background: var(--card);
   border-radius: 12px;
-  padding: 15px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Bài viết */
+.post {
+  margin-top: 15px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 15px;
+  animation: fadeIn 0.5s ease;
+}
+.post img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+.post .author {
+  font-weight: bold;
+}
+.actions button {
+  background: #e7f3ff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 5px;
+}
+.actions button:hover {
+  background: #d8eaff;
+}
+
+/* Animation */
+.fade { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  opacity: 0.8;
 }
