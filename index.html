@@ -1,87 +1,27 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>ZingMini - Social (Frontend)</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZingMini - Đăng nhập</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="logo">Zing <span>Me</span></div>
-    <nav class="navlinks">
-      <button id="nav-home" class="nav-btn active">Trang chủ</button>
-      <button id="nav-games" class="nav-btn">Game</button>
-      <button id="nav-friends" class="nav-btn">Bạn bè</button>
-      <button id="nav-chat" class="nav-btn">Tin nhắn</button>
-      <div id="user-greet" class="user-greet"></div>
-    </nav>
-  </header>
+  <div class="sky">
+    <img src="assets/bg.jpg" alt="Zing background" class="background" />
 
-  <main class="container">
-    <!-- Trang chủ -->
-    <section id="page-home" class="page">
-      <div class="center">
-        <div id="login-card" class="card login-card">
-          <h2>Đăng nhập ZingMini</h2>
-          <form id="login-form">
-            <input id="username" placeholder="Tên đăng nhập" required />
-            <input id="password" type="password" placeholder="Mật khẩu" required />
-            <div class="row">
-              <button type="submit">Đăng nhập</button>
-              <button type="button" id="logout-btn" class="hidden">Đăng xuất</button>
-            </div>
-          </form>
-          <p id="login-msg" class="muted"></p>
-        </div>
+    <div class="login-box">
+      <h1 class="logo"><span class="zing">Zing</span><span class="me">me</span></h1>
+      <p class="slogan">Thêm bạn thêm vui 🎈</p>
 
-        <div id="post-card" class="card post-card hidden">
-          <h3>Chia sẻ câu chuyện</h3>
-          <textarea id="post-text" placeholder="Bạn đang nghĩ gì...?"></textarea>
-          <div class="row">
-            <button id="post-btn">Đăng bài</button>
-          </div>
-        </div>
-      </div>
-
-      <section id="feed" class="feed">
-        <!-- Posts sẽ inject ở đây -->
-      </section>
-    </section>
-
-    <!-- Game -->
-    <section id="page-games" class="page hidden">
-      <h2>🎮 Khu Game</h2>
-      <div id="games-grid" class="games-grid"></div>
-    </section>
-
-    <!-- Friends -->
-    <section id="page-friends" class="page hidden">
-      <h2>🧑‍🤝‍🧑 Bạn bè</h2>
-      <div id="friends-list" class="friends-list"></div>
-    </section>
-
-    <!-- Chat -->
-    <section id="page-chat" class="page hidden">
-      <h2>💬 Tin nhắn</h2>
-      <div class="chat-layout">
-        <aside class="chat-people">
-          <h4>Danh sách bạn bè</h4>
-          <div id="chat-friends"></div>
-        </aside>
-        <section class="chat-area">
-          <div id="chat-header" class="chat-header">Chọn bạn để chat</div>
-          <div id="messages" class="messages"></div>
-          <div class="chat-input">
-            <input id="chat-input" placeholder="Nhắn gì đó..." />
-            <button id="chat-send">Gửi</button>
-          </div>
-        </section>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">© ZingMini — Mạng xã hội học tập</footer>
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Tài khoản" required />
+        <input type="password" id="password" placeholder="Mật khẩu" required />
+        <button type="submit" class="btn">Đăng nhập</button>
+        <a href="#" class="register-link">Đăng ký ngay</a>
+      </form>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

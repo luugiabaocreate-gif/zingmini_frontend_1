@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZingMini - Trang chủ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Thanh menu -->
+    <header class="topbar">
+      <div class="logo">
+        <span class="zing">Zing</span><span class="me">me</span>
+      </div>
+      <nav>
+        <a href="#" class="active">Trang chủ</a>
+        <a href="#">Game</a>
+        <a href="#">Bạn bè</a>
+        <a href="#">Tin nhắn</a>
+      </nav>
+      <div class="user-info">
+        <span id="userName">Người dùng</span>
+        <button id="logoutBtn">Đăng xuất</button>
+      </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="container">
+      <section class="feed">
+        <h2>📝 Bảng tin</h2>
+        <form id="postForm">
+          <textarea
+            id="postContent"
+            placeholder="Chia sẻ điều gì đó..."
+          ></textarea>
+          <button type="submit">Đăng bài</button>
+        </form>
+
+        <div id="posts"></div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="box">
+          <h3>🎮 Game nổi bật</h3>
+          <ul id="games"></ul>
+        </div>
+
+        <div class="box">
+          <h3>👥 Bạn bè</h3>
+          <ul id="friends"></ul>
+        </div>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
