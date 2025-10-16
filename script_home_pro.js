@@ -1,4 +1,4 @@
-const API_URL = "https://zing-4nex.onrender.com";
+const API_URL = "https://zingme-backend-16.onrender.com";
 
 // ===== LOAD POSTS =====
 async function loadPosts() {

@@ -1,8 +1,11 @@
+// ✅ API backend (Render)
 const API = location.hostname.includes("localhost")
   ? "http://localhost:5000"
-  : "https://zingme-backend-14.onrender.com"; // ✅ backend chính thức
-// const API = "http://localhost:5000"; // ✅ backend local
+  : "https://zingme-backend-16.onrender.com";
 
+// ============================
+// ✅ Hàm gửi request chung
+// ============================
 async function request(path, method = "GET", body) {
   const headers = { "Content-Type": "application/json" };
   const res = await fetch(API + path, {
@@ -10,11 +13,21 @@ async function request(path, method = "GET", body) {
     headers,
     body: body ? JSON.stringify(body) : undefined,
   });
-  const data = await res.json();
+
+  let data;
+  try {
+    data = await res.json();
+  } catch {
+    throw new Error("Không thể kết nối tới máy chủ!");
+  }
+
   if (!res.ok) throw new Error(data.message || "Request failed");
   return data;
 }
 
+// ============================
+// ✅ Đăng nhập
+// ============================
 async function loginUser() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value.trim();
@@ -31,6 +44,9 @@ async function loginUser() {
   }
 }
 
+// ============================
+// ✅ Đăng ký
+// ============================
 async function registerUser() {
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
@@ -45,14 +61,16 @@ async function registerUser() {
     alert("❌ Lỗi đăng ký: " + err.message);
   }
 }
-// ========================
-// Trang Home: Load bài viết
-// ========================
+
+// ============================
+// ✅ Load bài viết
+// ============================
 async function loadPosts() {
   try {
     const posts = await request("/posts", "GET");
     const container = document.getElementById("posts");
     if (!container) return;
+
     if (!posts.length) {
       container.innerHTML = "<p>Chưa có bài viết nào 💬</p>";
       return;
@@ -77,18 +95,19 @@ async function loadPosts() {
       )
       .join("");
   } catch (err) {
-    console.error(err);
+    console.error("❌ Lỗi tải bài viết:", err);
   }
 }
 
-// ========================
-// Đăng bài viết mới
-// ========================
+// ============================
+// ✅ Đăng bài viết mới
+// ============================
 async function createPost(event) {
   event.preventDefault();
   const user = JSON.parse(localStorage.getItem("zing_user"))?.name || "Ẩn danh";
   const content = document.getElementById("postContent").value.trim();
   const imageFile = document.getElementById("postImage").files[0];
+
   if (!content && !imageFile) return alert("Hãy viết gì đó hoặc chọn ảnh 😅");
 
   const formData = new FormData();
@@ -108,14 +127,18 @@ async function createPost(event) {
   }
 }
 
-// ========================
-// Logout
-// ========================
+// ============================
+// ✅ Đăng xuất
+// ============================
 function logout() {
   localStorage.removeItem("zing_token");
   localStorage.removeItem("zing_user");
   location.href = "index.html";
 }
 
-// Tự load bài viết nếu đang ở home
-if (location.pathname.includes("home.html")) loadPosts();
+// ============================
+// ✅ Tự động load bài nếu ở home
+// ============================
+if (location.pathname.includes("home.html")) {
+  loadPosts();
+}
