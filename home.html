@@ -3,21 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ZingMini - Home</title>
+    <title>ZingMini - Trang chủ</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body class="home">
-    <header>
-      <img src="assets/img/logo.png" alt="ZingMini" class="logo" />
+    <header class="topbar">
+      <img src="assets/img/logo.png" class="logo-small" alt="ZingMini" />
       <nav>
         <a href="#" class="active">🏠 Trang chủ</a>
         <a href="#">👥 Bạn bè</a>
         <a href="#">🎮 Game</a>
         <a href="#" onclick="logout()">🚪 Đăng xuất</a>
       </nav>
+      <button id="themeToggle">🌙</button>
     </header>
 
-    <!-- 🌈 STORIES -->
+    <!-- STORIES -->
     <section class="stories">
       <div class="story">
         <img src="assets/img/avatar1.jpg" />
@@ -37,7 +39,7 @@
       </div>
     </section>
 
-    <!-- 📰 FEED -->
+    <!-- FEED -->
     <main id="feed"></main>
 
     <script src="app.js"></script>

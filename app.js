@@ -1,10 +1,9 @@
-// 🌐 ZingMini Frontend Config
+// app.js - Kết nối backend ZingMini
 const API = (function () {
   if (location.hostname.includes("localhost")) return "http://localhost:5000";
-  return "https://zing-mini.onrender.com";
+  return "https://zing-mini.onrender.com"; // backend thật của bạn
 })();
 
-// 🔐 Auth management
 function saveToken(token) {
   localStorage.setItem("zing_token", token);
 }
@@ -16,35 +15,32 @@ function logout() {
   location.href = "index.html";
 }
 
-// 🧭 Redirect if logged in
-if (getToken() && location.pathname.endsWith("index.html")) {
-  location.href = "home.html";
-}
-
-// 📦 Fetch wrapper
 async function request(path, method = "GET", body) {
-  const res = await fetch(`${API}${path}`, {
+  const headers = { "Content-Type": "application/json" };
+  const token = getToken();
+  if (token) headers.Authorization = "Bearer " + token;
+
+  const res = await fetch(API + path, {
     method,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${getToken()}`,
-    },
+    headers,
     body: body ? JSON.stringify(body) : undefined,
   });
+
   if (!res.ok) throw new Error(await res.text());
   return res.json();
 }
 
-// 🧠 Login
+// Login / Register
 async function loginUser(email, password) {
   const data = await request("/auth/login", "POST", { email, password });
-  saveToken(data.token);
-  location.href = "home.html";
+  if (data.token) {
+    saveToken(data.token);
+    location.href = "home.html";
+  }
 }
 
-// 🧠 Register
 async function registerUser(name, email, password) {
   await request("/auth/register", "POST", { name, email, password });
-  alert("Đăng ký thành công! Hãy đăng nhập nhé 💙");
+  alert("Đăng ký thành công! Hãy đăng nhập nhé 💜");
   location.href = "index.html";
 }
