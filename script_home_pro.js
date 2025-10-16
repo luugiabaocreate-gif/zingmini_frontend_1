@@ -1,4 +1,30 @@
 // ============================
+// 🌐 API BACKEND
+// ============================
+const API_URL = "https://zingme-backend-16.onrender.com";
+
+// ============================
+// 🔐 KIỂM TRA ĐĂNG NHẬP
+// ============================
+const currentUser = JSON.parse(localStorage.getItem("zing_user"));
+const token = localStorage.getItem("zing_token");
+
+if (!currentUser || !token) {
+  alert("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại!");
+  window.location.href = "index.html";
+}
+
+// ============================
+// 🧠 HIỂN THỊ TÊN NGƯỜI DÙNG
+// ============================
+document.addEventListener("DOMContentLoaded", () => {
+  const nameDisplay = document.getElementById("userNameDisplay");
+  if (nameDisplay) {
+    nameDisplay.textContent = currentUser?.name || "Ẩn danh";
+  }
+});
+
+// ============================
 // ✅ ĐĂNG BÀI MỚI
 // ============================
 document.getElementById("postForm").addEventListener("submit", async (e) => {
@@ -8,13 +34,6 @@ document.getElementById("postForm").addEventListener("submit", async (e) => {
 
   if (!content && !imageFile) {
     alert("Hãy viết gì đó hoặc chọn ảnh 😅");
-    return;
-  }
-
-  const token = localStorage.getItem("zing_token");
-  if (!token) {
-    alert("Bạn cần đăng nhập lại!");
-    location.href = "index.html";
     return;
   }
 
@@ -39,3 +58,54 @@ document.getElementById("postForm").addEventListener("submit", async (e) => {
     alert("❌ Lỗi khi đăng bài: " + err.message);
   }
 });
+
+// ============================
+// 📰 TẢI DANH SÁCH BÀI VIẾT
+// ============================
+async function loadPosts() {
+  try {
+    const res = await fetch(`${API_URL}/posts`);
+    const posts = await res.json();
+
+    const feed = document.getElementById("feed");
+    feed.innerHTML = "";
+
+    posts.forEach((post) => {
+      const postEl = document.createElement("div");
+      postEl.className = "post";
+
+      postEl.innerHTML = `
+        <div class="post-header">
+          <strong>${post.authorName || "Ẩn danh"}</strong>
+          <span class="post-time">${new Date(
+            post.createdAt
+          ).toLocaleString()}</span>
+        </div>
+        <p>${post.content || ""}</p>
+        ${
+          post.image
+            ? `<img src="${post.image}" alt="Ảnh bài đăng" class="post-image"/>`
+            : ""
+        }
+      `;
+
+      feed.appendChild(postEl);
+    });
+  } catch (err) {
+    console.error("Lỗi khi tải bài viết:", err);
+  }
+}
+
+// ============================
+// 🚪 ĐĂNG XUẤT
+// ============================
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("zing_user");
+  localStorage.removeItem("zing_token");
+  window.location.href = "index.html";
+});
+
+// ============================
+// 🚀 KHỞI CHẠY
+// ============================
+loadPosts();
