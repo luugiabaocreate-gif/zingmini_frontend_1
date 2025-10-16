@@ -1,187 +1,166 @@
-/* script_home_pro.js
-   Requires app.js present and request(), getToken(), logout() available.
-*/
+// ============================
+// ✅ API Backend
+// ============================
+const API_URL = location.hostname.includes("localhost")
+  ? "http://localhost:5000"
+  : "https://zingme-backend-16.onrender.com";
 
-(function () {
-  // -----------------------
-  // Simple sample data for stories & games
-  // -----------------------
-  const STORIES = [
-    { name: "Mai", img: "assets/img/avatar1.jpg", link: "#" },
-    { name: "Tuấn", img: "assets/img/avatar2.jpg", link: "#" },
-    { name: "Phương", img: "assets/img/avatar3.jpg", link: "#" },
-    { name: "Trâm", img: "assets/img/avatar4.jpg", link: "#" },
-  ];
+// ============================
+// ✅ Kiểm tra đăng nhập
+// ============================
+const userData = localStorage.getItem("zing_user");
+if (!userData) {
+  alert("Bạn cần đăng nhập để vào trang này!");
+  location.href = "index.html";
+}
+const currentUser = JSON.parse(userData);
+document.getElementById("userName")?.textContent = currentUser.name || "Người dùng";
 
-  const GAMES = [
-    {
-      title: "Mini Race",
-      img: "assets/img/avatar1.jpg",
-      url: "https://example.com/game1",
-    },
-    {
-      title: "Puzzle Land",
-      img: "assets/img/avatar2.jpg",
-      url: "https://example.com/game2",
-    },
-  ];
+// ============================
+// ✅ LOAD BÀI VIẾT
+// ============================
+async function loadPosts() {
+  try {
+    const res = await fetch(`${API_URL}/posts`);
+    const posts = await res.json();
 
-  // -----------------------
-  // init UI
-  // -----------------------
-  function initUI() {
-    // stories
-    const storiesRow = document.getElementById("storiesRow");
-    STORIES.forEach((s) => {
-      const el = document.createElement("div");
-      el.className = "story";
-      el.innerHTML = `
-        <a href="${s.link}" target="_blank">
-          <div class="avatar"><img src="${s.img}" alt="${s.name}" style="width:100%;height:100%;object-fit:cover"></div>
-        </a>
-        <div class="name">${s.name}</div>
-      `;
-      storiesRow.appendChild(el);
-    });
+    const feed = document.getElementById("feed");
+    if (!feed) return;
 
-    // games
-    const gameList = document.getElementById("gameList");
-    GAMES.forEach((g) => {
-      const gm = document.createElement("div");
-      gm.className = "game-item";
-      gm.innerHTML = `
-        <img src="${g.img}" alt="${g.title}">
-        <div class="gcol">
-          <div style="font-weight:700">${g.title}</div>
-          <div style="font-size:13px;color:#6b7890">Vui chơi cùng bạn bè</div>
-        </div>
-        <div><a class="play-btn" href="${g.url}" target="_blank">Chơi ngay</a></div>
-      `;
-      gameList.appendChild(gm);
-    });
-
-    // bind logout
-    const logoutBtn = document.getElementById("logoutBtn");
-    if (logoutBtn)
-      logoutBtn.addEventListener("click", () => {
-        if (typeof logout === "function") logout();
-        else {
-          localStorage.removeItem("zing_token");
-          localStorage.removeItem("zing_user");
-          location.href = "index.html";
-        }
-      });
-
-    // post form submit
-    const postForm = document.getElementById("postForm");
-    postForm.addEventListener("submit", createPost);
-    document.getElementById("submitPost").addEventListener("click", (e) => {
-      e.preventDefault();
-      createPost();
-    });
-  }
-
-  // -----------------------
-  // Load posts from backend
-  // -----------------------
-  async function loadPosts() {
-    const container = document.getElementById("posts");
-    if (!container) return;
-    container.innerHTML = `<p style="color:#6b7890">Đang tải bài viết...</p>`;
-
-    try {
-      // request() comes from your app.js
-      const posts = await request("/posts", "GET");
-      if (!Array.isArray(posts) || posts.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center;color:#6b7890">Chưa có bài viết nào 💬</div>`;
-        return;
-      }
-      // newest first
-      posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-      container.innerHTML = posts.map(renderPost).join("");
-    } catch (err) {
-      console.error("Load posts error:", err);
-      container.innerHTML = `<div class="card" style="text-align:center;color:#d44949">Không tải được bài viết</div>`;
-    }
-  }
-
-  function renderPost(p) {
-    const user = p.user || "Ẩn danh";
-    const time = p.createdAt ? new Date(p.createdAt).toLocaleString() : "";
-    const content = p.content ? escapeHtml(p.content) : "";
-    const image = p.image
-      ? `<img class="post-img" src="${p.image}" alt="Post image">`
-      : "";
-    return `
-      <div class="post card">
-        <div class="post-header">
-          <div><strong>${escapeHtml(user)}</strong></div>
-          <div style="color:#7a8597;font-size:13px">${time}</div>
-        </div>
-        <div style="color:#1b2330">${content}</div>
-        ${image}
-      </div>
-    `;
-  }
-
-  // -----------------------
-  // Create post
-  // -----------------------
-  async function createPost(e) {
-    if (e && e.preventDefault) e.preventDefault();
-
-    const contentEl = document.getElementById("postContent");
-    const imageEl = document.getElementById("postImage");
-    const note = document.getElementById("postNote");
-    const content = contentEl.value.trim();
-    const file = imageEl.files && imageEl.files[0];
-
-    if (!content && !file) {
-      alert("Bạn cần viết gì đó hoặc chọn ảnh để đăng 😅");
+    if (!posts.length) {
+      feed.innerHTML = "<p>Chưa có bài viết nào 💬</p>";
       return;
     }
 
-    note.textContent = "Đang đăng...";
-    try {
-      const form = new FormData();
-      const userObj = JSON.parse(localStorage.getItem("zing_user") || "null");
-      form.append("user", userObj?.name || userObj?.email || "Ẩn danh");
-      form.append("content", content);
-      if (file) form.append("image", file);
+    feed.innerHTML = posts
+      .map(
+        (p) => `
+        <div class="post">
+          <div class="post-header">
+            <img src="./assets/img/avatar${Math.floor(Math.random() * 4) + 1}.jpg" alt="avatar"/>
+            <strong>${p.user || "Ẩn danh"}</strong>
+          </div>
+          <p class="post-content">${p.content}</p>
+          ${
+            p.image
+              ? `<img src="${p.image}" alt="Ảnh bài viết" class="post-image"/>`
+              : ""
+          }
+          <span class="time">${new Date(p.createdAt).toLocaleString()}</span>
+        </div>`
+      )
+      .join("");
+  } catch (err) {
+    console.error("❌ Lỗi tải bài viết:", err);
+    document.getElementById("feed").innerHTML =
+      "<p>Không thể tải bài viết 😢</p>";
+  }
+}
 
-      // request with isForm = true (app.js request supports isForm param)
-      await request("/posts", "POST", form, true);
+// ============================
+// ✅ ĐĂNG BÀI MỚI
+// ============================
+document.getElementById("postForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-      contentEl.value = "";
-      imageEl.value = "";
-      note.textContent = "Đã đăng!";
-      setTimeout(() => (note.textContent = ""), 1600);
-      loadPosts();
-    } catch (err) {
-      console.error("Create post err:", err);
-      alert("Không thể đăng bài: " + (err.message || err));
-      note.textContent = "";
-    }
+  const user = currentUser.name;
+  const content = document.getElementById("content").value.trim();
+  const imageFile = document.getElementById("image").files[0];
+
+  if (!content && !imageFile) {
+    alert("Hãy viết gì đó hoặc chọn ảnh 😅");
+    return;
   }
 
-  // -----------------------
-  // Helpers
-  // -----------------------
-  function escapeHtml(s) {
-    if (!s) return "";
-    return s.replace(/[&<>"']/g, function (m) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      }[m];
+  const formData = new FormData();
+  formData.append("user", user);
+  formData.append("content", content);
+  if (imageFile) formData.append("image", imageFile);
+
+  try {
+    const res = await fetch(`${API_URL}/posts`, {
+      method: "POST",
+      body: formData,
     });
-  }
 
-  // init
-  initUI();
-  // wait a tiny bit for app.js to be ready, then load posts
-  setTimeout(loadPosts, 250);
-})();
+    if (!res.ok) throw new Error("Không thể đăng bài");
+
+    document.getElementById("postForm").reset();
+    loadPosts();
+  } catch (err) {
+    alert("❌ Lỗi khi đăng bài: " + err.message);
+  }
+});
+
+// ============================
+// ✅ ĐĂNG XUẤT
+// ============================
+document.getElementById("logoutBtn")?.addEventListener("click", () => {
+  localStorage.removeItem("zing_token");
+  localStorage.removeItem("zing_user");
+  location.href = "index.html";
+});
+
+// ============================
+// ✅ POPUP (BẠN BÈ / GAME / STORIES)
+// ============================
+const popup = document.getElementById("popup");
+const popupTitle = document.getElementById("popupTitle");
+const popupBody = document.getElementById("popupBody");
+const closePopup = document.getElementById("closePopup");
+
+function showPopup(title, html) {
+  popupTitle.textContent = title;
+  popupBody.innerHTML = html;
+  popup.classList.remove("hidden");
+}
+closePopup.onclick = () => popup.classList.add("hidden");
+
+// ====== Nút “Bạn bè” ======
+document.getElementById("friendsBtn")?.addEventListener("click", () => {
+  showPopup(
+    "👥 Danh sách bạn bè",
+    `
+    <ul class="friends-list">
+      <li><img src="./assets/img/avatar1.jpg"/> Mai - Online</li>
+      <li><img src="./assets/img/avatar2.jpg"/> Tuấn - Offline</li>
+      <li><img src="./assets/img/avatar3.jpg"/> Phương - Online</li>
+      <li><img src="./assets/img/avatar4.jpg"/> Trâm - Online</li>
+    </ul>`
+  );
+});
+
+// ====== Nút “Game” ======
+document.getElementById("gamesBtn")?.addEventListener("click", () => {
+  showPopup(
+    "🎮 Game hot trên ZingMini",
+    `
+    <div class="game-item"><img src="./assets/img/game1.jpg"/><p><strong>Mini Race</strong> - Đua xe cực vui 🚗</p></div>
+    <div class="game-item"><img src="./assets/img/game2.jpg"/><p><strong>Puzzle Land</strong> - Trí tuệ cực hay 🧩</p></div>`
+  );
+});
+
+// ====== Nút “Stories” ======
+document.getElementById("storiesBtn")?.addEventListener("click", () => {
+  showPopup(
+    "📸 Stories hôm nay",
+    `
+    <div class="story-item"><img src="./assets/img/story1.jpg"/><p>Mai vừa thêm story mới 🌸</p></div>
+    <div class="story-item"><img src="./assets/img/story2.jpg"/><p>Tuấn check-in cà phê ☕</p></div>`
+  );
+});
+
+// ============================
+// ✅ DARK/LIGHT MODE
+// ============================
+document.getElementById("themeToggle")?.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  document.getElementById("themeToggle").textContent = document.body.classList.contains("dark")
+    ? "☀️"
+    : "🌙";
+});
+
+// ============================
+// ✅ Khởi chạy khi vào trang
+// ============================
+loadPosts();
