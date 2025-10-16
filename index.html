@@ -5,104 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZingMini - Đăng nhập</title>
     <link rel="stylesheet" href="style.css" />
-    <style>
-      body {
-        margin: 0;
-        padding: 0;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: url("assets/img/aabb36d6-7343-4a73-8303-9364b64f42f7.png")
-          no-repeat center center fixed;
-        background-size: cover;
-        height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .login-container {
-        background: rgba(255, 255, 255, 0.92);
-        border-radius: 20px;
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-        padding: 40px 50px;
-        text-align: center;
-        width: 350px;
-        max-width: 90%;
-      }
-
-      .login-container h1 {
-        color: #0078ff;
-        margin-bottom: 5px;
-      }
-
-      .login-container p {
-        color: #666;
-        font-size: 15px;
-        margin-bottom: 25px;
-      }
-
-      input {
-        width: 100%;
-        padding: 12px;
-        margin-bottom: 15px;
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        outline: none;
-        font-size: 15px;
-      }
-
-      input:focus {
-        border-color: #0078ff;
-        box-shadow: 0 0 5px rgba(0, 120, 255, 0.3);
-      }
-
-      button {
-        width: 48%;
-        padding: 12px;
-        font-size: 15px;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        color: white;
-        transition: 0.3s;
-      }
-
-      .login-btn {
-        background-color: #0078ff;
-      }
-
-      .login-btn:hover {
-        background-color: #005fd4;
-      }
-
-      .register-btn {
-        background-color: #ff9500;
-      }
-
-      .register-btn:hover {
-        background-color: #e68200;
-      }
-
-      footer {
-        margin-top: 15px;
-        font-size: 13px;
-        color: #888;
-      }
-    </style>
   </head>
-  <body>
+  <body class="login-page">
     <div class="login-container">
       <h1>ZingMini</h1>
       <p>Thêm bạn thêm vui 💜</p>
 
-      <input type="text" id="email" placeholder="Tên đăng nhập hoặc Email" />
-      <input type="password" id="password" placeholder="Mật khẩu" />
+      <form id="authForm">
+        <input type="text" id="name" placeholder="Tên hiển thị (khi đăng ký)" />
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Mật khẩu" required />
 
-      <div style="display: flex; justify-content: space-between">
-        <button class="login-btn" onclick="loginUser()">Đăng nhập</button>
-        <button class="register-btn" onclick="registerUser()">Đăng ký</button>
-      </div>
+        <div class="btn-group">
+          <button type="button" onclick="loginUser()">Đăng nhập</button>
+          <button type="button" onclick="registerUser()">Đăng ký</button>
+        </div>
+      </form>
 
-      <footer>© 2025 ZingMini. Mọi niềm vui đều bắt đầu từ đây 🎈</footer>
+      <footer>© 2025 ZingMini. Niềm vui bắt đầu từ đây 💫</footer>
     </div>
 
     <script src="app.js"></script>
