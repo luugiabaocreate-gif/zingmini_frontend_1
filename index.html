@@ -5,47 +5,118 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZingMini - Đăng nhập</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: url("assets/img/aabb36d6-7343-4a73-8303-9364b64f42f7.png")
+          no-repeat center center fixed;
+        background-size: cover;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .login-box {
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 20px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        width: 380px;
+        padding: 40px 35px;
+        text-align: center;
+        backdrop-filter: blur(2px);
+        animation: fadeIn 1s ease;
+      }
+
+      .login-box h1 {
+        font-size: 2.2rem;
+        margin-bottom: 8px;
+        color: #007bff;
+        font-weight: bold;
+      }
+
+      .login-box p {
+        color: #555;
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+      }
+
+      .login-box input {
+        width: 100%;
+        padding: 12px 15px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 1rem;
+      }
+
+      .login-box button {
+        width: 48%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+      }
+
+      .btn-login {
+        background: #007bff;
+        color: white;
+      }
+      .btn-login:hover {
+        background: #006ae6;
+      }
+
+      .btn-register {
+        background: #ff9800;
+        color: white;
+      }
+      .btn-register:hover {
+        background: #e58900;
+      }
+
+      .login-footer {
+        margin-top: 25px;
+        color: #333;
+        font-style: italic;
+        font-size: 0.95rem;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
   </head>
+  <body>
+    <div class="login-box">
+      <h1>ZingMini</h1>
+      <p>Thêm bạn thêm vui 💜</p>
 
-  <body class="login-page">
-    <main class="login-container">
-      <img src="assets/img/logo.png" class="logo" alt="ZingMini Logo" />
-      <h2>Chào mừng trở lại ZingMini!</h2>
+      <input type="text" id="email" placeholder="Tên đăng nhập hoặc Email" />
+      <input type="password" id="password" placeholder="Mật khẩu" />
 
-      <div id="loginForm">
-        <input id="email" type="email" placeholder="Email" />
-        <input id="password" type="password" placeholder="Mật khẩu" />
-        <button onclick="loginUser(email.value, password.value)">
-          Đăng nhập
-        </button>
-        <p>Chưa có tài khoản? <a href="#" id="showRegister">Đăng ký ngay</a></p>
+      <div style="display: flex; justify-content: space-between">
+        <button class="btn-login" onclick="loginUser()">Đăng nhập</button>
+        <button class="btn-register" onclick="registerUser()">Đăng ký</button>
       </div>
 
-      <div id="registerForm" class="hidden">
-        <input id="r_name" type="text" placeholder="Tên hiển thị" />
-        <input id="r_email" type="email" placeholder="Email" />
-        <input id="r_pass" type="password" placeholder="Mật khẩu" />
-        <button
-          onclick="registerUser(r_name.value, r_email.value, r_pass.value)"
-        >
-          Đăng ký
-        </button>
-        <p>Đã có tài khoản? <a href="#" id="showLogin">Đăng nhập</a></p>
+      <div class="login-footer">
+        © 2025 ZingMini. Mọi niềm vui đều bắt đầu từ đây 🎈
       </div>
-    </main>
+    </div>
 
     <script src="app.js"></script>
-    <script>
-      const login = document.getElementById("loginForm");
-      const reg = document.getElementById("registerForm");
-      document.getElementById("showRegister").onclick = () => {
-        login.classList.add("hidden");
-        reg.classList.remove("hidden");
-      };
-      document.getElementById("showLogin").onclick = () => {
-        reg.classList.add("hidden");
-        login.classList.remove("hidden");
-      };
-    </script>
   </body>
 </html>

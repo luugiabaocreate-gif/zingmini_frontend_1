@@ -4,16 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZingMini - Trang chủ</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="./style.css" />
   </head>
 
   <body class="home">
+    <!-- HEADER -->
     <header class="topbar">
-      <img src="assets/img/logo.png" class="logo-small" alt="ZingMini" />
+      <img src="./assets/img/logo.png" class="logo-small" alt="ZingMini" />
       <nav>
         <a href="#" class="active">🏠 Trang chủ</a>
-        <a href="#">👥 Bạn bè</a>
-        <a href="#">🎮 Game</a>
+        <a id="friendsBtn" href="#">👥 Bạn bè</a>
+        <a id="gamesBtn" href="#">🎮 Game</a>
         <a href="#" onclick="logout()">🚪 Đăng xuất</a>
       </nav>
       <button id="themeToggle">🌙</button>
@@ -22,27 +23,50 @@
     <!-- STORIES -->
     <section class="stories">
       <div class="story">
-        <img src="assets/img/avatar1.jpg" />
+        <img src="./assets/img/avatar1.jpg" />
         <p>Mai</p>
       </div>
       <div class="story">
-        <img src="assets/img/avatar2.jpg" />
+        <img src="./assets/img/avatar2.jpg" />
         <p>Tuấn</p>
       </div>
       <div class="story">
-        <img src="assets/img/avatar3.jpg" />
+        <img src="./assets/img/avatar3.jpg" />
         <p>Phương</p>
       </div>
       <div class="story">
-        <img src="assets/img/avatar4.jpg" />
+        <img src="./assets/img/avatar4.jpg" />
         <p>Trâm</p>
       </div>
     </section>
 
-    <!-- FEED -->
-    <main id="feed"></main>
+    <!-- FORM ĐĂNG BÀI -->
+    <section class="post-box">
+      <form id="postForm" enctype="multipart/form-data">
+        <input type="text" id="user" placeholder="Tên bạn 💬" required />
+        <textarea
+          id="content"
+          placeholder="Hôm nay bạn thế nào?"
+          required
+        ></textarea>
+        <input type="file" id="image" accept="image/*" />
+        <button type="submit">Đăng bài 🚀</button>
+      </form>
+    </section>
 
-    <script src="app.js"></script>
-    <script src="script_home_pro.js"></script>
+    <!-- FEED -->
+    <main id="feed" class="feed"></main>
+
+    <!-- POPUP -->
+    <div id="popup" class="popup hidden">
+      <div class="popup-content">
+        <button id="closePopup" class="close-btn">✖</button>
+        <h2 id="popupTitle"></h2>
+        <div id="popupBody"></div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+    <script src="./script_home_pro.js"></script>
   </body>
 </html>
