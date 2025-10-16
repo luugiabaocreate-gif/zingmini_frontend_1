@@ -1,32 +1,46 @@
 <!DOCTYPE html>
 <html lang="vi">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZingMini - Đăng nhập</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <div class="login-screen">
-      <div class="login-card">
-        <h1 class="logo"><span>Zing</span><small>mini</small></h1>
-        <p class="slogan">Thêm bạn, thêm vui 🎈</p>
+  <body class="login-page">
+    <div class="login-container">
+      <img src="assets/img/logo.png" class="logo" alt="ZingMini" />
+      <h2>Chào mừng trở lại!</h2>
+      <input id="email" type="email" placeholder="Email" />
+      <input id="password" type="password" placeholder="Mật khẩu" />
+      <button onclick="loginUser(email.value, password.value)">
+        Đăng nhập
+      </button>
+      <p>Chưa có tài khoản? <a href="#" id="showRegister">Đăng ký ngay</a></p>
+    </div>
 
-        <form id="loginForm">
-          <input id="username" placeholder="Tài khoản" required />
-          <input
-            id="password"
-            type="password"
-            placeholder="Mật khẩu"
-            required
-          />
-          <button type="submit" class="btn">Đăng nhập</button>
-        </form>
-
-        <p class="hint">Tài khoản mẫu: <b>zinguser</b> / <b>123456</b></p>
-      </div>
+    <div class="register-container hidden">
+      <h2>Tạo tài khoản mới</h2>
+      <input id="r_name" type="text" placeholder="Tên hiển thị" />
+      <input id="r_email" type="email" placeholder="Email" />
+      <input id="r_pass" type="password" placeholder="Mật khẩu" />
+      <button onclick="registerUser(r_name.value, r_email.value, r_pass.value)">
+        Đăng ký
+      </button>
+      <p>Đã có tài khoản? <a href="#" id="showLogin">Đăng nhập</a></p>
     </div>
 
     <script src="app.js"></script>
+    <script>
+      const login = document.querySelector(".login-container");
+      const reg = document.querySelector(".register-container");
+      document.getElementById("showRegister").onclick = () => {
+        login.classList.add("hidden");
+        reg.classList.remove("hidden");
+      };
+      document.getElementById("showLogin").onclick = () => {
+        reg.classList.add("hidden");
+        login.classList.remove("hidden");
+      };
+    </script>
   </body>
 </html>

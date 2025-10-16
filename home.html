@@ -1,85 +1,46 @@
 <!DOCTYPE html>
 <html lang="vi">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZingMini - Home</title>
-
-    <!-- socket.io client (will connect if backend has socket.io) -->
-    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
-
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header class="topbar">
-      <div class="top-left">
-        <div class="logo">Zing<span>me</span></div>
-      </div>
-
-      <div class="top-center">
-        <input id="searchInput" placeholder="Tìm kiếm bạn bè, bài viết..." />
-      </div>
-
-      <div class="top-right">
-        <button id="themeBtn" class="icon-btn">🌙</button>
-        <img
-          id="userAvatarTop"
-          src="https://randomuser.me/api/portraits/men/11.jpg"
-          class="avatar"
-          alt="user"
-        />
-      </div>
+  <body class="home">
+    <header>
+      <img src="assets/img/logo.png" alt="ZingMini" class="logo" />
+      <nav>
+        <a href="#" class="active">🏠 Trang chủ</a>
+        <a href="#">👥 Bạn bè</a>
+        <a href="#">🎮 Game</a>
+        <a href="#" onclick="logout()">🚪 Đăng xuất</a>
+      </nav>
     </header>
 
-    <div class="layout">
-      <aside class="sidebar-left">
-        <ul id="menu">
-          <li data-tab="feed" class="active">🏠 Bảng tin</li>
-          <li data-tab="friends">👥 Bạn bè</li>
-          <li data-tab="games">🎮 Game</li>
-          <li data-tab="market">🏪 Marketplace</li>
-          <li data-tab="settings">⚙️ Cài đặt</li>
-        </ul>
-      </aside>
-
-      <main class="main">
-        <!-- stories area -->
-        <section class="stories" id="stories">
-          <!-- stories will be rendered here by JS -->
-        </section>
-
-        <!-- feed area -->
-        <section id="feedContainer" class="feed">
-          <!-- feed rendered by JS -->
-        </section>
-      </main>
-
-      <aside class="sidebar-right">
-        <div class="contacts-card">
-          <h4>Người liên hệ</h4>
-          <ul id="contactsList"></ul>
-        </div>
-      </aside>
-    </div>
-
-    <!-- Chat windows container -->
-    <div id="chatContainer"></div>
-
-    <!-- Post Modal -->
-    <div id="postModal" class="modal hidden">
-      <div class="modal-card">
-        <h3>Tạo bài viết</h3>
-        <textarea id="postText" placeholder="Bạn đang nghĩ gì?"></textarea>
-        <input id="postImage" type="file" accept="image/*" />
-        <div style="text-align: right; margin-top: 8px">
-          <button id="postCancel" class="btn secondary">Đóng</button>
-          <button id="postSubmit" class="btn primary">Đăng</button>
-        </div>
+    <!-- 🌈 STORIES -->
+    <section class="stories">
+      <div class="story">
+        <img src="assets/img/avatar1.jpg" />
+        <p>Mai</p>
       </div>
-    </div>
+      <div class="story">
+        <img src="assets/img/avatar2.jpg" />
+        <p>Tuấn</p>
+      </div>
+      <div class="story">
+        <img src="assets/img/avatar3.jpg" />
+        <p>Phương</p>
+      </div>
+      <div class="story">
+        <img src="assets/img/avatar4.jpg" />
+        <p>Trâm</p>
+      </div>
+    </section>
 
-    <footer class="footer">© ZingMini</footer>
+    <!-- 📰 FEED -->
+    <main id="feed"></main>
 
-    <script src="app.js" defer></script>
+    <script src="app.js"></script>
+    <script src="script_home_pro.js"></script>
   </body>
 </html>
