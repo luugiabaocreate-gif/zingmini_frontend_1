@@ -1,167 +1,88 @@
-/* ===== General layout ===== */
 body {
+  font-family: "Segoe UI", sans-serif;
   margin: 0;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f4f6fb;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   color: #333;
 }
 
-/* ===== Navbar ===== */
-.navbar {
-  background: linear-gradient(90deg, #007bff, #9c27b0);
-  color: white;
+.login-wrapper {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  padding: 12px 25px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logo img {
-  height: 40px;
-}
-
-.logo h1 {
-  font-size: 1.3rem;
-  margin: 0;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-right: 15px;
-  font-weight: 500;
-  transition: opacity 0.3s;
-}
-
-nav a:hover,
-nav a.active {
-  opacity: 0.8;
-}
-
-.nickname {
-  font-weight: bold;
-  color: #fff;
-  margin-right: 15px;
-}
-
-.logout {
-  background-color: #ff4757;
-  border: none;
-  color: white;
-  padding: 7px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: transform 0.2s;
-}
-
-.logout:hover {
-  transform: scale(1.05);
-}
-
-/* ===== Container ===== */
-.container {
-  width: 95%;
-  max-width: 800px;
-  margin: 20px auto;
-}
-
-/* ===== New Post ===== */
-.new-post {
-  background-color: #fff;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  margin-bottom: 25px;
-}
-
-.new-post h2 {
-  margin-top: 0;
-}
-
-.new-post textarea {
   width: 100%;
-  resize: none;
-  padding: 10px;
-  font-size: 15px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  margin-bottom: 10px;
 }
 
-.new-post input[type="file"] {
-  margin-bottom: 10px;
-}
-
-.new-post button {
-  background: linear-gradient(90deg, #007bff, #9c27b0);
-  border: none;
-  color: white;
-  padding: 10px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: transform 0.2s;
-}
-
-.new-post button:hover {
-  transform: scale(1.05);
-}
-
-/* ===== Posts ===== */
-.post-list {
-  background: white;
-  border-radius: 12px;
-  padding: 15px 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.post {
-  border-bottom: 1px solid #eee;
-  padding: 15px 0;
-}
-
-.post:last-child {
-  border-bottom: none;
-}
-
-.post-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.post-header strong {
-  color: #007bff;
-}
-
-.post-header span {
-  color: #888;
-  font-size: 13px;
-}
-
-.post p {
-  margin: 8px 0;
-  line-height: 1.5;
-}
-
-.post-img {
-  width: 100%;
-  border-radius: 10px;
-  margin-top: 10px;
-}
-
-/* ===== Footer ===== */
-footer {
+.login-box {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 20px;
   text-align: center;
-  margin-top: 40px;
-  padding: 20px;
-  color: #777;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  width: 350px;
+  max-width: 90%;
+}
+
+h1 {
+  color: #0078ff;
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #555;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #0078ff;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+button {
+  flex: 1;
+  margin: 5px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:first-child {
+  background: #0078ff;
+}
+button:first-child:hover {
+  background: #005fcc;
+}
+
+button:last-child {
+  background: #ff9500;
+}
+button:last-child:hover {
+  background: #e68900;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #666;
 }
