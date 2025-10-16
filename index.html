@@ -1,71 +1,33 @@
 <!DOCTYPE html>
 <html lang="vi">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ZingMini — Sign in</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZingMini — Đăng nhập</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="login-page">
-    <div class="login-card">
-      <div class="logo-line">
-        <span class="heart">💜</span>
-        <h1>ZingMini</h1>
-      </div>
+    <div class="login-container">
+      <h1 class="logo">💜 ZingMini</h1>
+      <p class="tagline">Thêm bạn thêm vui 💫</p>
 
-      <p class="sub">Thêm bạn thêm vui</p>
-
-      <form id="authForm" onsubmit="return false;">
-        <input id="name" type="text" placeholder="Tên hiển thị (khi đăng ký)" />
-        <input id="email" type="email" placeholder="Email" required />
-        <input id="password" type="password" placeholder="Mật khẩu" required />
-
-        <div class="buttons">
-          <button type="button" id="loginBtn" class="btn btn-primary">
-            Đăng nhập
-          </button>
-          <button type="button" id="registerBtn" class="btn btn-amber">
+      <form id="loginForm">
+        <input type="text" id="name" placeholder="Tên hiển thị (khi đăng ký)" />
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Mật khẩu" required />
+        <div class="btn-group">
+          <button type="button" id="loginBtn">Đăng nhập</button>
+          <button type="button" id="registerBtn" class="register">
             Đăng ký
           </button>
         </div>
       </form>
 
-      <footer class="small">© 2025 ZingMini. Niềm vui bắt đầu từ đây 💫</footer>
+      <footer>
+        <p>© 2025 <strong>ZingMini</strong>. Niềm vui bắt đầu từ đây 🌱</p>
+      </footer>
     </div>
 
     <script src="app.js"></script>
-    <script>
-      // DOM handlers - uses functions in app.js
-      document
-        .getElementById("loginBtn")
-        .addEventListener("click", async () => {
-          const email = document.getElementById("email").value.trim();
-          const password = document.getElementById("password").value.trim();
-          if (!email || !password)
-            return alert("Vui lòng nhập đầy đủ thông tin 😢");
-          try {
-            await loginUser(email, password);
-            location.href = "home.html";
-          } catch (err) {
-            alert("Lỗi khi đăng nhập: " + err.message);
-          }
-        });
-
-      document
-        .getElementById("registerBtn")
-        .addEventListener("click", async () => {
-          const name = document.getElementById("name").value.trim();
-          const email = document.getElementById("email").value.trim();
-          const password = document.getElementById("password").value.trim();
-          if (!name || !email || !password)
-            return alert("Vui lòng nhập đầy đủ thông tin 😢");
-          try {
-            await registerUser(name, email, password);
-            alert("Đăng ký thành công! Bạn có thể đăng nhập ngay 💙");
-          } catch (err) {
-            alert("Lỗi khi đăng ký: " + err.message);
-          }
-        });
-    </script>
   </body>
 </html>
