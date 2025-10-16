@@ -2,86 +2,95 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ZingMini · Home</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ZingMini — Home</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <!-- Top bar -->
+  <body class="home-page">
     <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">
-          <span class="heart">💜</span>
-          <span class="logo-text">ZingMini <span class="mini">💙</span></span>
-        </div>
-        <nav class="nav">
-          <a class="nav-btn active" href="home.html">Trang chủ</a>
-          <a class="nav-btn" href="#" id="friendsBtn">Bạn bè</a>
-          <a class="nav-btn" href="#" id="gamesBtn">Game</a>
-          <button class="btn-logout" id="logoutBtn">Đăng xuất</button>
-        </nav>
+      <div class="brand">
+        <span class="brand-heart">💜</span>
+        <strong>ZingMini</strong>
       </div>
+      <nav class="nav">
+        <button class="nav-btn active">Trang chủ</button>
+        <button class="nav-btn">Bạn bè</button>
+        <button class="nav-btn">Game</button>
+        <button id="logoutBtn" class="btn btn-amber">Đăng xuất</button>
+      </nav>
     </header>
 
     <main class="container">
-      <!-- Left column: friends / stories -->
-      <aside class="left-col">
+      <aside class="leftcol">
         <section class="stories">
           <h3>Stories</h3>
-          <div class="stories-row" id="storiesRow">
-            <!-- story items injected by script_home_pro.js -->
-          </div>
+          <div id="storiesRow" class="stories-row"></div>
         </section>
 
-        <section class="friends-card">
-          <h4>Bạn bè</h4>
-          <ul id="friendsList">
-            <!-- sample friends -->
-            <li>Mai</li>
-            <li>Tuấn</li>
-            <li>Phương</li>
-            <li>Trâm</li>
-          </ul>
+        <section class="friends">
+          <h3>Bạn bè</h3>
+          <ul id="friendList" class="friend-list"></ul>
         </section>
       </aside>
 
-      <!-- Middle column: feed -->
-      <section class="main-col">
-        <!-- Composer -->
-        <div class="card composer">
+      <section class="centercol">
+        <div class="card post-card">
           <h2>✍️ Viết bài mới</h2>
           <form id="postForm">
             <textarea
               id="postContent"
               placeholder="Bạn đang nghĩ gì thế?"
-              maxlength="1000"
             ></textarea>
-            <input type="file" id="postImage" accept="image/*" />
-            <div class="row">
-              <button class="btn primary" id="submitPost">Đăng bài</button>
-              <span class="note" id="postNote"></span>
+            <input id="postImage" type="file" accept="image/*" />
+            <div id="previewBox" class="img-preview" style="display: none">
+              <img id="previewImg" alt="Preview" />
+              <button id="clearPreview" type="button" class="small">Xóa</button>
             </div>
+            <button id="postBtn" class="btn btn-primary" type="button">
+              Đăng bài
+            </button>
           </form>
         </div>
 
-        <!-- Feed -->
-        <h3 class="feed-title">📰 Bảng tin</h3>
-        <div id="posts" class="feed">
-          <!-- Posts will be loaded here -->
-        </div>
+        <h3 class="feed-title">🗒️ Bảng tin</h3>
+        <div id="feed" class="feed"></div>
       </section>
 
-      <!-- Right column: games -->
-      <aside class="right-col">
-        <div class="card games">
-          <h3>🎮 Game</h3>
-          <div class="game-list" id="gameList">
-            <!-- injected by script -->
+      <aside class="rightcol">
+        <div class="card">
+          <h3>Game</h3>
+          <div class="game-list">
+            <div class="game-item">
+              <img src="" alt="Mini Race" class="game-thumb" />
+              <div class="game-info">
+                <strong>Mini Race</strong>
+                <p>Vui chơi cùng bạn bè</p>
+              </div>
+              <a
+                href="https://example.com/mini-race"
+                target="_blank"
+                class="btn btn-primary small"
+                >Chơi ngay</a
+              >
+            </div>
+            <div class="game-item">
+              <img src="" alt="Puzzle" class="game-thumb" />
+              <div class="game-info">
+                <strong>Puzzle Land</strong>
+                <p>Vui chơi cùng bạn bè</p>
+              </div>
+              <a
+                href="https://example.com/puzzle"
+                target="_blank"
+                class="btn btn-primary small"
+                >Chơi ngay</a
+              >
+            </div>
           </div>
         </div>
 
-        <div class="card info">
-          <h4>Thông tin</h4>
+        <div class="card">
+          <h3>Thông tin</h3>
           <p>
             ZingMini — chia sẻ cảm xúc, kết nối bạn bè. Phiên bản cổ điển (trắng
             - xanh).
@@ -90,14 +99,9 @@
       </aside>
     </main>
 
-    <footer class="site-footer">
-      © 2025 ZingMini. Niềm vui bắt đầu từ đây 💫
-    </footer>
+    <footer class="footer">© 2025 ZingMini. Niềm vui bắt đầu từ đây 💫</footer>
 
-    <!-- app.js must be loaded first (your API connector). -->
     <script src="app.js"></script>
-
-    <!-- And then this script for home UI/logic -->
-    <script src="script_home_pro.js"></script>
+    <script src="home.js"></script>
   </body>
 </html>
