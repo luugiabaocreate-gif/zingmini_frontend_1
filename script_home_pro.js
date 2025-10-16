@@ -1,9 +1,7 @@
 // ============================
 // ✅ API Backend
 // ============================
-const API_URL = location.hostname.includes("localhost")
-  ? "http://localhost:5000"
-  : "https://zingme-backend-16.onrender.com";
+const API_URL = "https://zingme-backend-16.onrender.com";
 
 // ============================
 // ✅ Kiểm tra đăng nhập
@@ -14,18 +12,16 @@ if (!userData) {
   location.href = "index.html";
 }
 const currentUser = JSON.parse(userData);
-document.getElementById("userName")?.textContent = currentUser.name || "Người dùng";
 
 // ============================
 // ✅ LOAD BÀI VIẾT
 // ============================
 async function loadPosts() {
+  const feed = document.getElementById("feed");
+  feed.innerHTML = "<p>⏳ Đang tải bài viết...</p>";
   try {
     const res = await fetch(`${API_URL}/posts`);
     const posts = await res.json();
-
-    const feed = document.getElementById("feed");
-    if (!feed) return;
 
     if (!posts.length) {
       feed.innerHTML = "<p>Chưa có bài viết nào 💬</p>";
@@ -33,27 +29,26 @@ async function loadPosts() {
     }
 
     feed.innerHTML = posts
+      .reverse()
       .map(
         (p) => `
         <div class="post">
           <div class="post-header">
-            <img src="./assets/img/avatar${Math.floor(Math.random() * 4) + 1}.jpg" alt="avatar"/>
             <strong>${p.user || "Ẩn danh"}</strong>
+            <span class="time">${new Date(p.createdAt).toLocaleString()}</span>
           </div>
-          <p class="post-content">${p.content}</p>
+          <p>${p.content || ""}</p>
           ${
             p.image
               ? `<img src="${p.image}" alt="Ảnh bài viết" class="post-image"/>`
               : ""
           }
-          <span class="time">${new Date(p.createdAt).toLocaleString()}</span>
         </div>`
       )
       .join("");
   } catch (err) {
     console.error("❌ Lỗi tải bài viết:", err);
-    document.getElementById("feed").innerHTML =
-      "<p>Không thể tải bài viết 😢</p>";
+    feed.innerHTML = "<p>Không thể tải bài viết 😢</p>";
   }
 }
 
@@ -62,8 +57,6 @@ async function loadPosts() {
 // ============================
 document.getElementById("postForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-
-  const user = currentUser.name;
   const content = document.getElementById("content").value.trim();
   const imageFile = document.getElementById("image").files[0];
 
@@ -73,7 +66,7 @@ document.getElementById("postForm").addEventListener("submit", async (e) => {
   }
 
   const formData = new FormData();
-  formData.append("user", user);
+  formData.append("user", currentUser.name);
   formData.append("content", content);
   if (imageFile) formData.append("image", imageFile);
 
@@ -82,27 +75,16 @@ document.getElementById("postForm").addEventListener("submit", async (e) => {
       method: "POST",
       body: formData,
     });
-
     if (!res.ok) throw new Error("Không thể đăng bài");
-
     document.getElementById("postForm").reset();
-    loadPosts();
+    await loadPosts();
   } catch (err) {
     alert("❌ Lỗi khi đăng bài: " + err.message);
   }
 });
 
 // ============================
-// ✅ ĐĂNG XUẤT
-// ============================
-document.getElementById("logoutBtn")?.addEventListener("click", () => {
-  localStorage.removeItem("zing_token");
-  localStorage.removeItem("zing_user");
-  location.href = "index.html";
-});
-
-// ============================
-// ✅ POPUP (BẠN BÈ / GAME / STORIES)
+// ✅ POPUP (Stories / Bạn bè / Game)
 // ============================
 const popup = document.getElementById("popup");
 const popupTitle = document.getElementById("popupTitle");
@@ -116,51 +98,31 @@ function showPopup(title, html) {
 }
 closePopup.onclick = () => popup.classList.add("hidden");
 
-// ====== Nút “Bạn bè” ======
-document.getElementById("friendsBtn")?.addEventListener("click", () => {
+document.getElementById("storiesBtn").onclick = () =>
+  showPopup("📸 Stories hôm nay", "<p>Mai 🌸 — đi cà phê sáng ☕</p>");
+
+document.getElementById("friendsBtn").onclick = () =>
   showPopup(
     "👥 Danh sách bạn bè",
-    `
-    <ul class="friends-list">
-      <li><img src="./assets/img/avatar1.jpg"/> Mai - Online</li>
-      <li><img src="./assets/img/avatar2.jpg"/> Tuấn - Offline</li>
-      <li><img src="./assets/img/avatar3.jpg"/> Phương - Online</li>
-      <li><img src="./assets/img/avatar4.jpg"/> Trâm - Online</li>
-    </ul>`
+    "<ul><li>Mai — Online</li><li>Tuấn — Offline</li><li>Phương — Online</li></ul>"
   );
-});
 
-// ====== Nút “Game” ======
-document.getElementById("gamesBtn")?.addEventListener("click", () => {
+document.getElementById("gamesBtn").onclick = () =>
   showPopup(
     "🎮 Game hot trên ZingMini",
-    `
-    <div class="game-item"><img src="./assets/img/game1.jpg"/><p><strong>Mini Race</strong> - Đua xe cực vui 🚗</p></div>
-    <div class="game-item"><img src="./assets/img/game2.jpg"/><p><strong>Puzzle Land</strong> - Trí tuệ cực hay 🧩</p></div>`
+    "<p>Mini Race 🚗 — Đua xe cực vui<br>Puzzle Land 🧩 — Trí tuệ cực hay</p>"
   );
-});
-
-// ====== Nút “Stories” ======
-document.getElementById("storiesBtn")?.addEventListener("click", () => {
-  showPopup(
-    "📸 Stories hôm nay",
-    `
-    <div class="story-item"><img src="./assets/img/story1.jpg"/><p>Mai vừa thêm story mới 🌸</p></div>
-    <div class="story-item"><img src="./assets/img/story2.jpg"/><p>Tuấn check-in cà phê ☕</p></div>`
-  );
-});
 
 // ============================
-// ✅ DARK/LIGHT MODE
+// ✅ ĐĂNG XUẤT
 // ============================
-document.getElementById("themeToggle")?.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  document.getElementById("themeToggle").textContent = document.body.classList.contains("dark")
-    ? "☀️"
-    : "🌙";
-});
+document.getElementById("logoutBtn").onclick = () => {
+  localStorage.removeItem("zing_token");
+  localStorage.removeItem("zing_user");
+  location.href = "index.html";
+};
 
 // ============================
-// ✅ Khởi chạy khi vào trang
+// ✅ KHỞI CHẠY
 // ============================
 loadPosts();

@@ -1,107 +1,96 @@
 <!DOCTYPE html>
 <html lang="vi">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZingMini — Home</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="zing-bg.png" />
   </head>
-  <body class="home-page">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-heart">💜</span>
-        <strong>ZingMini</strong>
-      </div>
-      <nav class="nav">
-        <button class="nav-btn active">Trang chủ</button>
-        <button class="nav-btn">Bạn bè</button>
-        <button class="nav-btn">Game</button>
-        <button id="logoutBtn" class="btn btn-amber">Đăng xuất</button>
+  <body>
+    <!-- Thanh trên cùng -->
+    <header class="navbar">
+      <h1 class="logo">💜 ZingMini</h1>
+      <nav class="nav-buttons">
+        <button id="homeBtn">Trang chủ</button>
+        <button id="storiesBtn">Stories</button>
+        <button id="friendsBtn">Bạn bè</button>
+        <button id="gamesBtn">Game</button>
+        <button id="logoutBtn" class="logout">Đăng xuất</button>
       </nav>
     </header>
 
+    <!-- Giao diện 3 cột -->
     <main class="container">
-      <aside class="leftcol">
-        <section class="stories">
-          <h3>Stories</h3>
-          <div id="storiesRow" class="stories-row"></div>
-        </section>
-
-        <section class="friends">
-          <h3>Bạn bè</h3>
-          <ul id="friendList" class="friend-list"></ul>
-        </section>
+      <!-- Cột trái -->
+      <aside class="sidebar-left">
+        <h2>Stories</h2>
+        <ul id="storiesList">
+          <li>Mai 🌸 - Vừa đăng story</li>
+          <li>Tuấn ☕ - Check-in cà phê</li>
+          <li>Phương 🐶 - Dẫn chó đi dạo</li>
+        </ul>
+        <h2>Bạn bè</h2>
+        <ul id="friendsList">
+          <li>Mai - Online</li>
+          <li>Tuấn - Offline</li>
+          <li>Phương - Online</li>
+          <li>Trâm - Online</li>
+        </ul>
       </aside>
 
-      <section class="centercol">
-        <div class="card post-card">
+      <!-- Cột giữa -->
+      <section class="main-content">
+        <div class="post-box">
           <h2>✍️ Viết bài mới</h2>
           <form id="postForm">
-            <textarea
-              id="postContent"
-              placeholder="Bạn đang nghĩ gì thế?"
-            ></textarea>
-            <input id="postImage" type="file" accept="image/*" />
-            <div id="previewBox" class="img-preview" style="display: none">
-              <img id="previewImg" alt="Preview" />
-              <button id="clearPreview" type="button" class="small">Xóa</button>
-            </div>
-            <button id="postBtn" class="btn btn-primary" type="button">
-              Đăng bài
-            </button>
+            <textarea id="content" placeholder="Bạn đang nghĩ gì?"></textarea>
+            <input type="file" id="image" accept="image/*" />
+            <button type="submit" id="postBtn">Đăng bài</button>
           </form>
         </div>
 
-        <h3 class="feed-title">🗒️ Bảng tin</h3>
-        <div id="feed" class="feed"></div>
+        <div class="feed-box">
+          <h3>📰 Bảng tin</h3>
+          <div id="feed" class="feed"></div>
+        </div>
       </section>
 
-      <aside class="rightcol">
-        <div class="card">
-          <h3>Game</h3>
-          <div class="game-list">
-            <div class="game-item">
-              <img src="" alt="Mini Race" class="game-thumb" />
-              <div class="game-info">
-                <strong>Mini Race</strong>
-                <p>Vui chơi cùng bạn bè</p>
-              </div>
-              <a
-                href="https://example.com/mini-race"
-                target="_blank"
-                class="btn btn-primary small"
-                >Chơi ngay</a
-              >
-            </div>
-            <div class="game-item">
-              <img src="" alt="Puzzle" class="game-thumb" />
-              <div class="game-info">
-                <strong>Puzzle Land</strong>
-                <p>Vui chơi cùng bạn bè</p>
-              </div>
-              <a
-                href="https://example.com/puzzle"
-                target="_blank"
-                class="btn btn-primary small"
-                >Chơi ngay</a
-              >
-            </div>
+      <!-- Cột phải -->
+      <aside class="sidebar-right">
+        <div class="game-box">
+          <h3>🎮 Game</h3>
+          <div class="game-item">
+            <img src="zing-bg.png" alt="Mini Race" />
+            <p><strong>Mini Race</strong><br />Vui chơi cùng bạn bè</p>
+            <button class="play-btn">Chơi ngay</button>
+          </div>
+          <div class="game-item">
+            <img src="zing-bg.png" alt="Puzzle Land" />
+            <p><strong>Puzzle Land</strong><br />Trí tuệ cực hay</p>
+            <button class="play-btn">Chơi ngay</button>
           </div>
         </div>
 
-        <div class="card">
-          <h3>Thông tin</h3>
+        <div class="info-box">
+          <h3>ℹ️ Thông tin</h3>
           <p>
-            ZingMini — chia sẻ cảm xúc, kết nối bạn bè. Phiên bản cổ điển (trắng
-            - xanh).
+            ZingMini — chia sẻ cảm xúc, kết nối bạn bè. <br />
+            Phiên bản cổ điển (trắng - xanh).
           </p>
         </div>
       </aside>
     </main>
 
-    <footer class="footer">© 2025 ZingMini. Niềm vui bắt đầu từ đây 💫</footer>
+    <!-- Popup (dùng cho bạn bè / game / stories) -->
+    <div id="popup" class="popup hidden">
+      <div class="popup-content">
+        <h3 id="popupTitle"></h3>
+        <div id="popupBody"></div>
+        <button id="closePopup">Đóng</button>
+      </div>
+    </div>
 
-    <script src="app.js"></script>
-    <script src="home.js"></script>
+    <script src="script_home_pro.js"></script>
   </body>
 </html>
