@@ -1,28 +1,32 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZingMini - Đăng nhập</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div class="sky">
-    <img src="assets/bg.jpg" alt="Zing background" class="background" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ZingMini - Đăng nhập</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="login-screen">
+      <div class="login-card">
+        <h1 class="logo"><span>Zing</span><small>mini</small></h1>
+        <p class="slogan">Thêm bạn, thêm vui 🎈</p>
 
-    <div class="login-box">
-      <h1 class="logo"><span class="zing">Zing</span><span class="me">me</span></h1>
-      <p class="slogan">Thêm bạn thêm vui 🎈</p>
+        <form id="loginForm">
+          <input id="username" placeholder="Tài khoản" required />
+          <input
+            id="password"
+            type="password"
+            placeholder="Mật khẩu"
+            required
+          />
+          <button type="submit" class="btn">Đăng nhập</button>
+        </form>
 
-      <form id="loginForm">
-        <input type="text" id="username" placeholder="Tài khoản" required />
-        <input type="password" id="password" placeholder="Mật khẩu" required />
-        <button type="submit" class="btn">Đăng nhập</button>
-        <a href="#" class="register-link">Đăng ký ngay</a>
-      </form>
+        <p class="hint">Tài khoản mẫu: <b>zinguser</b> / <b>123456</b></p>
+      </div>
     </div>
-  </div>
 
-  <script src="script.js"></script>
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>
