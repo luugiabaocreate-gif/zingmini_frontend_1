@@ -1,8 +1,8 @@
-/* ===== Giao diện tổng thể ===== */
+/* ===== General layout ===== */
 body {
   margin: 0;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f3f5f9;
+  background-color: #f4f6fb;
   color: #333;
 }
 
@@ -28,7 +28,8 @@ body {
 }
 
 .logo h1 {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
+  margin: 0;
 }
 
 nav a {
@@ -44,6 +45,12 @@ nav a.active {
   opacity: 0.8;
 }
 
+.nickname {
+  font-weight: bold;
+  color: #fff;
+  margin-right: 15px;
+}
+
 .logout {
   background-color: #ff4757;
   border: none;
@@ -51,19 +58,24 @@ nav a.active {
   padding: 7px 14px;
   border-radius: 6px;
   cursor: pointer;
+  transition: transform 0.2s;
 }
 
-/* ===== Container chính ===== */
+.logout:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Container ===== */
 .container {
   width: 95%;
   max-width: 800px;
   margin: 20px auto;
 }
 
-/* ===== Form đăng bài ===== */
+/* ===== New Post ===== */
 .new-post {
   background-color: #fff;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   margin-bottom: 25px;
@@ -102,10 +114,10 @@ nav a.active {
   transform: scale(1.05);
 }
 
-/* ===== Danh sách bài viết ===== */
+/* ===== Posts ===== */
 .post-list {
   background: white;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 15px 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
@@ -128,6 +140,16 @@ nav a.active {
 
 .post-header strong {
   color: #007bff;
+}
+
+.post-header span {
+  color: #888;
+  font-size: 13px;
+}
+
+.post p {
+  margin: 8px 0;
+  line-height: 1.5;
 }
 
 .post-img {
