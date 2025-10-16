@@ -6,7 +6,7 @@ const API = (function () {
   // auto detect on Render or local
   if (location.hostname.includes("localhost")) return "http://localhost:5000";
   // CHANGE this to your real backend domain if needed
-  return "https://zingme-backend-3.onrender.com";
+  return "https://zing-mini.onrender.com";
 })();
 
 /* If you deploy backend on different domain, set API above */
