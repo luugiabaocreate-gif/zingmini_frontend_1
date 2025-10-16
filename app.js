@@ -1,6 +1,7 @@
 const API = location.hostname.includes("localhost")
   ? "http://localhost:5000"
-  : "https://zingme-backend-13.onrender.com"; // backend mới nhất
+  : "https://zingme-backend-14.onrender.com"; // ✅ backend chính thức
+// const API = "http://localhost:5000"; // ✅ backend local
 
 async function request(path, method = "GET", body) {
   const headers = { "Content-Type": "application/json" };
