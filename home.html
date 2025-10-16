@@ -3,63 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ZingMini - Home</title>
+    <title>ZingMini - Trang chủ</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-
-  <body onload="loadPosts()">
-    <!-- ========== HEADER ========== -->
-    <header class="navbar">
-      <div class="logo">
-        <img src="assets/img/logo.png" alt="Logo" />
-        <h1>ZingMini</h1>
-      </div>
+  <body class="home-page">
+    <header>
+      <h1>💜 ZingMini</h1>
       <nav>
-        <a href="home.html" class="active">🏠 Home</a>
-        <a href="#">👥 Friends</a>
-        <a href="#">🎮 Games</a>
-        <span id="nickname" class="nickname"></span>
-        <button onclick="logout()" class="logout">🚪 Logout</button>
+        <button onclick="showFeed()">Trang chủ</button>
+        <button onclick="logout()">Đăng xuất</button>
       </nav>
     </header>
 
-    <!-- ========== MAIN CONTENT ========== -->
-    <main class="container">
-      <!-- CREATE POST -->
-      <section class="new-post">
-        <h2>📝 Create a new post</h2>
-        <form onsubmit="createPost(event)">
+    <main>
+      <section class="create-post">
+        <h2>✍️ Viết bài mới</h2>
+        <form id="postForm" onsubmit="createPost(event)">
           <textarea
             id="postContent"
-            placeholder="What's on your mind?"
-            rows="3"
+            placeholder="Bạn đang nghĩ gì thế?"
+            required
           ></textarea>
           <input type="file" id="postImage" accept="image/*" />
-          <button type="submit">Post 💜</button>
+          <button type="submit">Đăng bài</button>
         </form>
       </section>
 
-      <!-- POSTS -->
-      <section class="post-list">
-        <h2>📢 Latest Posts</h2>
-        <div id="posts" class="posts"></div>
+      <section class="feed">
+        <h2>📰 Bảng tin</h2>
+        <div id="posts"></div>
       </section>
     </main>
 
-    <!-- ========== FOOTER ========== -->
-    <footer>
-      <p>© 2025 ZingMini 💜 Bringing people closer together.</p>
-    </footer>
+    <footer>© 2025 ZingMini. Niềm vui bắt đầu từ đây 💫</footer>
 
     <script src="app.js"></script>
-    <script>
-      // Hiển thị nickname người dùng
-      const user = JSON.parse(localStorage.getItem("zing_user"));
-      if (user && user.name) {
-        document.getElementById("nickname").textContent = "💜 " + user.name;
-      } else {
-        document.getElementById("nickname").textContent = "💜 Guest";
-      }
-    </script>
   </body>
 </html>

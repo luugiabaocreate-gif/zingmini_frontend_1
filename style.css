@@ -1,52 +1,39 @@
 body {
   font-family: "Segoe UI", sans-serif;
-  margin: 0;
+  background: url("https://res.cloudinary.com/demo/image/upload/v1729100000/zing-bg.png")
+    no-repeat center center / cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #333;
+  margin: 0;
 }
 
-.login-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
-.login-box {
-  background: rgba(255, 255, 255, 0.95);
-  padding: 40px;
-  border-radius: 20px;
+.login-container {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 30px 40px;
+  border-radius: 18px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
   text-align: center;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
   width: 350px;
-  max-width: 90%;
 }
 
 h1 {
-  color: #0078ff;
-  margin-bottom: 10px;
+  color: #007bff;
+  margin-bottom: 5px;
 }
 
 p {
   margin-bottom: 20px;
-  font-size: 16px;
-  color: #555;
+  color: #444;
 }
 
 input {
   width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  outline: none;
-}
-
-input:focus {
-  border-color: #0078ff;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
 }
 
 .btn-group {
@@ -57,32 +44,113 @@ input:focus {
 
 button {
   flex: 1;
-  margin: 5px;
-  padding: 12px;
+  padding: 10px;
+  margin: 0 5px;
   border: none;
-  border-radius: 10px;
-  font-size: 16px;
+  border-radius: 6px;
   color: white;
+  font-weight: bold;
   cursor: pointer;
   transition: 0.3s;
 }
 
 button:first-child {
-  background: #0078ff;
-}
-button:first-child:hover {
-  background: #005fcc;
+  background-color: #007bff;
 }
 
 button:last-child {
-  background: #ff9500;
+  background-color: #ff9800;
 }
-button:last-child:hover {
-  background: #e68900;
+
+button:hover {
+  opacity: 0.85;
 }
 
 footer {
   margin-top: 25px;
   font-size: 13px;
-  color: #666;
+  color: #555;
+}
+/* ===== HOME PAGE ===== */
+
+header {
+  background: linear-gradient(90deg, #4b6cb7, #182848);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 25px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+  margin: 0;
+}
+
+header button {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  padding: 8px 14px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+header button:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+main {
+  padding: 20px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.create-post {
+  background: white;
+  border-radius: 12px;
+  padding: 15px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+}
+
+.create-post textarea {
+  width: 100%;
+  height: 80px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  resize: none;
+}
+
+.create-post button {
+  background: #4b6cb7;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.feed .post {
+  background: white;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  color: #333;
+}
+
+.post-img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
 }
