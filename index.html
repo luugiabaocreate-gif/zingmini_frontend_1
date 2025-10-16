@@ -9,98 +9,88 @@
       body {
         margin: 0;
         padding: 0;
-        font-family: "Segoe UI", Arial, sans-serif;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
         background: url("assets/img/aabb36d6-7343-4a73-8303-9364b64f42f7.png")
           no-repeat center center fixed;
         background-size: cover;
         height: 100vh;
         display: flex;
-        justify-content: center;
         align-items: center;
+        justify-content: center;
       }
 
-      .login-box {
+      .login-container {
         background: rgba(255, 255, 255, 0.92);
         border-radius: 20px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-        width: 380px;
-        padding: 40px 35px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        padding: 40px 50px;
         text-align: center;
-        backdrop-filter: blur(2px);
-        animation: fadeIn 1s ease;
+        width: 350px;
+        max-width: 90%;
       }
 
-      .login-box h1 {
-        font-size: 2.2rem;
-        margin-bottom: 8px;
-        color: #007bff;
-        font-weight: bold;
+      .login-container h1 {
+        color: #0078ff;
+        margin-bottom: 5px;
       }
 
-      .login-box p {
-        color: #555;
-        font-size: 1.1rem;
-        margin-bottom: 30px;
+      .login-container p {
+        color: #666;
+        font-size: 15px;
+        margin-bottom: 25px;
       }
 
-      .login-box input {
+      input {
         width: 100%;
-        padding: 12px 15px;
-        margin: 8px 0;
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 8px;
         border: 1px solid #ccc;
-        border-radius: 10px;
-        font-size: 1rem;
+        outline: none;
+        font-size: 15px;
       }
 
-      .login-box button {
+      input:focus {
+        border-color: #0078ff;
+        box-shadow: 0 0 5px rgba(0, 120, 255, 0.3);
+      }
+
+      button {
         width: 48%;
         padding: 12px;
+        font-size: 15px;
         border: none;
-        border-radius: 10px;
-        font-size: 1rem;
-        font-weight: bold;
+        border-radius: 8px;
         cursor: pointer;
-        transition: all 0.3s ease;
+        color: white;
+        transition: 0.3s;
+      }
+
+      .login-btn {
+        background-color: #0078ff;
+      }
+
+      .login-btn:hover {
+        background-color: #005fd4;
+      }
+
+      .register-btn {
+        background-color: #ff9500;
+      }
+
+      .register-btn:hover {
+        background-color: #e68200;
+      }
+
+      footer {
         margin-top: 15px;
-      }
-
-      .btn-login {
-        background: #007bff;
-        color: white;
-      }
-      .btn-login:hover {
-        background: #006ae6;
-      }
-
-      .btn-register {
-        background: #ff9800;
-        color: white;
-      }
-      .btn-register:hover {
-        background: #e58900;
-      }
-
-      .login-footer {
-        margin-top: 25px;
-        color: #333;
-        font-style: italic;
-        font-size: 0.95rem;
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(-15px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+        font-size: 13px;
+        color: #888;
       }
     </style>
   </head>
   <body>
-    <div class="login-box">
+    <div class="login-container">
       <h1>ZingMini</h1>
       <p>Thêm bạn thêm vui 💜</p>
 
@@ -108,13 +98,11 @@
       <input type="password" id="password" placeholder="Mật khẩu" />
 
       <div style="display: flex; justify-content: space-between">
-        <button class="btn-login" onclick="loginUser()">Đăng nhập</button>
-        <button class="btn-register" onclick="registerUser()">Đăng ký</button>
+        <button class="login-btn" onclick="loginUser()">Đăng nhập</button>
+        <button class="register-btn" onclick="registerUser()">Đăng ký</button>
       </div>
 
-      <div class="login-footer">
-        © 2025 ZingMini. Mọi niềm vui đều bắt đầu từ đây 🎈
-      </div>
+      <footer>© 2025 ZingMini. Mọi niềm vui đều bắt đầu từ đây 🎈</footer>
     </div>
 
     <script src="app.js"></script>
