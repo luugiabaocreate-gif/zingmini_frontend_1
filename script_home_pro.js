@@ -2,8 +2,15 @@
 const backendURL = "https://zingme-backend-16.onrender.com";
 
 // Lấy token + user từ localStorage
-const token = localStorage.getItem("token");
-const localUser = JSON.parse(localStorage.getItem("user") || "{}");
+// 🔧 Fix lỗi ẩn danh: kiểm tra cả localStorage và sessionStorage
+const token =
+  localStorage.getItem("token") ||
+  sessionStorage.getItem("token") ||
+  JSON.parse(localStorage.getItem("localUser") || "{}").token ||
+  "";
+const localUser =
+  JSON.parse(localStorage.getItem("user") || "{}") ||
+  JSON.parse(localStorage.getItem("localUser") || "{}");
 
 // Kiểm tra đăng nhập
 if (!token) {
