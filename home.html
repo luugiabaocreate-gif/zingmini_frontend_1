@@ -21,7 +21,6 @@
     </header>
 
     <main class="container">
-      <!-- Cột trái -->
       <aside class="leftcol">
         <section class="stories-card card">
           <h3>Stories</h3>
@@ -34,7 +33,6 @@
         </section>
       </aside>
 
-      <!-- Giữa -->
       <section class="centercol">
         <div class="post-card">
           <h2>✍️ Viết bài mới</h2>
@@ -54,7 +52,6 @@
         <div id="feed" class="feed"></div>
       </section>
 
-      <!-- Cột phải -->
       <aside class="rightcol">
         <section class="game-card card">
           <h3>🎮 Game</h3>
@@ -71,9 +68,9 @@
       </aside>
     </main>
 
-    <!-- Chat nổi (chưa kích hoạt) -->
-    <div id="chatBubble" class="chat-bubble" style="display: none">
-      <div id="chatHeader">Chat</div>
+    <!-- Bong bóng chat -->
+    <div id="chatBubble" class="chat-bubble">
+      <div id="chatHeader">💬 Chat realtime</div>
       <div id="chatBody" class="chat-body"></div>
       <div class="chat-input">
         <input id="chatText" placeholder="Gửi tin..." />
@@ -81,13 +78,12 @@
       </div>
     </div>
 
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
     <script src="app.js"></script>
     <script>
       const API_URL = "https://zingme-backend-16.onrender.com";
 
-      // =========================
-      // 🔐 KIỂM TRA ĐĂNG NHẬP
-      // =========================
       const currentUser = JSON.parse(localStorage.getItem("zing_user"));
       const token = localStorage.getItem("zing_token");
 
@@ -96,180 +92,116 @@
         window.location.href = "index.html";
       }
 
-      // Hiển thị tên người dùng
       document.addEventListener("DOMContentLoaded", () => {
-        const nameDisplay = document.getElementById("userNameDisplay");
-        if (nameDisplay) {
-          nameDisplay.textContent = currentUser?.name || "Ẩn danh";
-        }
+        document.getElementById("userNameDisplay").textContent =
+          currentUser?.name || "Ẩn danh";
       });
 
-      // =========================
-      // 🧑‍🤝‍🧑 FRIENDS & STORIES
-      // =========================
+      // ===== Friends, Stories, Games =====
       const sampleFriends = [
-        { id: 1, name: "Mai", avatar: "assets/img/avatar1.jpg" },
-        { id: 2, name: "Tuấn", avatar: "assets/img/avatar2.jpg" },
-        { id: 3, name: "Phương", avatar: "assets/img/avatar3.jpg" },
-        { id: 4, name: "Trâm", avatar: "assets/img/avatar4.jpg" },
+        { name: "Mai", avatar: "assets/img/avatar1.jpg" },
+        { name: "Tuấn", avatar: "assets/img/avatar2.jpg" },
+        { name: "Phương", avatar: "assets/img/avatar3.jpg" },
       ];
+      document.getElementById("friendsList").innerHTML = sampleFriends
+        .map((f) => `<li>${f.name}</li>`)
+        .join("");
+      document.getElementById("stories").innerHTML = sampleFriends
+        .map(
+          (f) =>
+            `<div class="story"><img src="${f.avatar}" alt="${f.name}"/><div class="story-name">${f.name}</div></div>`
+        )
+        .join("");
+      document.getElementById("gamesList").innerHTML = `
+        <div class="game-item"><div><strong>Puzzle Land</strong><div class="muted">Thử thách trí tuệ!</div></div><div><button class="btn small">Chơi</button></div></div>
+      `;
 
-      function renderFriends() {
-        const list = document.getElementById("friendsList");
-        list.innerHTML = sampleFriends
-          .map((f) => `<li>${f.name}</li>`)
-          .join("");
-      }
-
-      function renderStories() {
-        const el = document.getElementById("stories");
-        el.innerHTML = sampleFriends
-          .map(
-            (f) => `
-          <div class="story">
-            <img src="${f.avatar}" alt="${f.name}" />
-            <div class="story-name">${f.name}</div>
-          </div>`
-          )
-          .join("");
-      }
-
-      // =========================
-      // 🎮 GAMES
-      // =========================
-      const sampleGames = [
-        {
-          id: "race",
-          title: "Mini Race",
-          desc: "Vui chơi cùng bạn bè",
-          url: "https://example.com/game/race",
-        },
-        {
-          id: "puzzle",
-          title: "Puzzle Land",
-          desc: "Thử thách trí tuệ!",
-          url: "https://example.com/game/puzzle",
-        },
-      ];
-
-      function renderGames() {
-        const el = document.getElementById("gamesList");
-        el.innerHTML = sampleGames
-          .map(
-            (g) => `
-          <div class="game-item">
-            <div>
-              <strong>${g.title}</strong>
-              <div class="muted">${g.desc}</div>
-            </div>
-            <div><button class="btn small" data-url="${g.url}">Chơi ngay</button></div>
-          </div>`
-          )
-          .join("");
-        el.querySelectorAll("button[data-url]").forEach((b) =>
-          b.addEventListener("click", () =>
-            window.open(b.dataset.url, "_blank")
-          )
-        );
-      }
-
-      // =========================
-      // 📰 BÀI VIẾT
-      // =========================
+      // ===== Load posts =====
       async function loadPosts() {
+        const feed = document.getElementById("feed");
+        feed.innerHTML = "<p>Đang tải...</p>";
         try {
-          const res = await fetch(`${API_URL}/posts`);
+          const res = await fetch(API_URL + "/posts");
           const posts = await res.json();
-
-          const feed = document.getElementById("feed");
-          feed.innerHTML = "";
-
-          if (!posts || posts.length === 0) {
-            feed.innerHTML = `<div class="empty">Chưa có bài viết nào 💬</div>`;
-            return;
-          }
-
-          posts
-            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-            .forEach((post) => {
-              const postEl = document.createElement("div");
-              postEl.className = "post";
-
-              postEl.innerHTML = `
-                <div class="post-header">
-                  <strong>${
-                    post.user?.name || post.authorName || "Ẩn danh"
-                  }</strong>
-                  <span class="post-time">${new Date(
-                    post.createdAt
-                  ).toLocaleString()}</span>
-                </div>
-                <p>${post.content || ""}</p>
-                ${
-                  post.image
-                    ? `<img src="${post.image}" alt="Ảnh bài đăng" class="post-image"/>`
-                    : ""
-                }
-              `;
-              feed.appendChild(postEl);
-            });
-        } catch (err) {
-          console.error("Lỗi khi tải bài viết:", err);
+          feed.innerHTML = posts
+            .reverse()
+            .map(
+              (p) => `
+            <div class="post">
+              <div class="post-head"><strong>${
+                p.user?.name || "Ẩn danh"
+              }</strong>
+              <span>${new Date(p.createdAt).toLocaleString()}</span></div>
+              <div class="post-body">${p.content || ""}</div>
+              ${
+                p.image
+                  ? `<div class="post-img-wrap"><img src="${p.image}"/></div>`
+                  : ""
+              }
+            </div>`
+            )
+            .join("");
+        } catch {
+          feed.innerHTML = "<p>Không tải được bài viết 😢</p>";
         }
       }
 
-      // =========================
-      // ✅ ĐĂNG BÀI MỚI
-      // =========================
+      // ===== Đăng bài =====
       document
         .getElementById("postForm")
         .addEventListener("submit", async (e) => {
           e.preventDefault();
           const content = document.getElementById("content").value.trim();
-          const imageFile = document.getElementById("image").files[0];
-
-          if (!content && !imageFile) {
-            alert("Hãy viết gì đó hoặc chọn ảnh 😅");
-            return;
-          }
+          const image = document.getElementById("image").files[0];
+          if (!content && !image) return alert("Hãy viết gì đó!");
 
           const formData = new FormData();
           formData.append("content", content);
-          if (imageFile) formData.append("image", imageFile);
+          if (image) formData.append("image", image);
 
-          try {
-            const res = await fetch(`${API_URL}/posts`, {
-              method: "POST",
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-              body: formData,
-            });
+          await fetch(API_URL + "/posts", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + token },
+            body: formData,
+          });
 
-            if (!res.ok) throw new Error("Không thể đăng bài 😢");
-
-            document.getElementById("postForm").reset();
-            await loadPosts();
-          } catch (err) {
-            alert("❌ Lỗi khi đăng bài: " + err.message);
-          }
+          document.getElementById("postForm").reset();
+          loadPosts();
         });
 
-      // =========================
-      // 🚪 ĐĂNG XUẤT
-      // =========================
+      // ===== Đăng xuất =====
       document.getElementById("logoutBtn").addEventListener("click", () => {
-        localStorage.removeItem("zing_user");
-        localStorage.removeItem("zing_token");
+        localStorage.clear();
         window.location.href = "index.html";
       });
 
-      // =========================
-      // 🚀 KHỞI CHẠY
-      // =========================
-      renderFriends();
-      renderStories();
-      renderGames();
+      // ===== CHAT REALTIME =====
+      const socket = io(API_URL);
+      const chatBody = document.getElementById("chatBody");
+
+      function appendMsg(msg, self) {
+        const div = document.createElement("div");
+        div.className = self ? "msg self" : "msg";
+        div.innerHTML = `<strong>${msg.user}:</strong> ${msg.text} <span class="time">${msg.time}</span>`;
+        chatBody.appendChild(div);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+
+      document.getElementById("sendChat").onclick = () => {
+        const text = document.getElementById("chatText").value.trim();
+        if (!text) return;
+        const msg = {
+          user: currentUser.name,
+          text,
+          time: new Date().toLocaleTimeString(),
+        };
+        socket.emit("send_message", msg);
+        appendMsg(msg, true);
+        document.getElementById("chatText").value = "";
+      };
+
+      socket.on("receive_message", (msg) => appendMsg(msg, false));
+
       loadPosts();
     </script>
   </body>
