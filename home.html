@@ -3,100 +3,74 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ZingMini Classic 💙</title>
+    <title>ZingMini Classic - Trang chủ</title>
     <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
   </head>
   <body>
-    <!-- 🔷 HEADER -->
     <header class="topbar">
-      <div class="logo">💙 ZingMini</div>
-      <nav class="nav">
-        <button id="homeBtn" class="nav-btn active">Trang chủ</button>
-        <button id="logoutBtn" class="nav-btn">Đăng xuất</button>
-      </nav>
+      <div class="logo">🌈 ZingMini Classic</div>
+      <div class="nav">
+        <button class="nav-btn active">Trang chủ</button>
+        <button class="nav-btn" onclick="logout()">Đăng xuất</button>
+      </div>
     </header>
 
-    <!-- 🔷 MAIN LAYOUT -->
-    <main class="container">
-      <!-- 🔹 LEFT COLUMN -->
+    <div class="container">
+      <!-- LEFT COLUMN -->
       <aside class="leftcol">
-        <!-- PROFILE -->
-        <section class="card profile-card">
-          <img
-            id="profileAvatar"
-            src="https://i.pravatar.cc/150?img=12"
-            alt="avatar"
-            class="avatar-large"
-          />
-          <h2 id="profileName">Zing User</h2>
+        <div class="card profile-card">
+          <img id="profileAvatar" class="avatar-large" src="" alt="Avatar" />
+          <h3 id="profileName">Người dùng</h3>
           <button class="btn small" id="editProfileBtn">Sửa thông tin</button>
-        </section>
+        </div>
 
-        <!-- ONLINE FRIENDS -->
-        <section class="card online-card">
+        <div class="card">
           <h3>🟢 Ai đang online</h3>
-          <ul id="friendsList" class="friends-list"></ul>
-        </section>
+          <ul class="friends-list" id="friendsList"></ul>
+        </div>
 
-        <!-- STORIES -->
-        <section class="card stories-card">
-          <h3>📸 Stories</h3>
-          <div id="stories" class="stories"></div>
-        </section>
+        <div class="card">
+          <h3>📸 Story</h3>
+          <div class="stories" id="storyBox"></div>
+        </div>
       </aside>
 
-      <!-- 🔹 CENTER COLUMN -->
-      <section class="centercol">
-        <!-- STATUS INPUT -->
+      <!-- MIDDLE COLUMN -->
+      <main class="feedcol">
         <div class="card status-card">
-          <h3>💭 Bạn đang nghĩ gì thế?</h3>
-          <form id="postForm">
-            <textarea
-              id="content"
-              placeholder="Hãy chia sẻ điều gì đó..."
-              required
-            ></textarea>
-            <input type="file" id="image" accept="image/*" />
-            <div class="row-right">
-              <button type="submit" class="btn primary">Đăng bài</button>
-            </div>
-          </form>
+          <textarea id="statusInput" placeholder="Đang nghĩ gì thế?"></textarea>
+          <input type="file" id="imageInput" accept="image/*" />
+          <button class="btn primary" onclick="createPost()">Đăng bài</button>
         </div>
 
-        <!-- FEED -->
-        <div class="card feed-card">
-          <h3>📰 Bảng tin</h3>
-          <div id="feed" class="feed"></div>
-        </div>
-      </section>
+        <div class="card feed" id="feed"></div>
+      </main>
 
-      <!-- 🔹 RIGHT COLUMN -->
+      <!-- RIGHT COLUMN -->
       <aside class="rightcol">
-        <!-- FRIEND SUGGESTIONS -->
-        <section class="card suggest-card">
-          <h3>🤝 Gợi ý kết bạn</h3>
-          <div id="suggestList" class="suggest-list"></div>
-        </section>
+        <div class="card">
+          <h3>👥 Gợi ý kết bạn</h3>
+          <div id="suggestBox" class="suggest-list"></div>
+        </div>
 
-        <!-- GAMES -->
-        <section class="card game-card">
+        <div class="card">
           <h3>🎮 Game</h3>
-          <div id="gamesList" class="game-list"></div>
-        </section>
+          <div id="gameList" class="game-list"></div>
+        </div>
       </aside>
-    </main>
+    </div>
 
-    <!-- 🔷 CHAT BUBBLE -->
-    <div id="chatBubble" class="chat-bubble">
-      <div id="chatHeader" class="chat-header">💬 Chat</div>
-      <div id="chatBody" class="chat-body"></div>
+    <!-- CHAT BUBBLE -->
+    <div class="chat-bubble" id="chatBubble">
+      <div class="chat-header">💬 Chat ZingMini</div>
+      <div class="chat-body" id="chatBody"></div>
       <div class="chat-input">
-        <input id="chatText" placeholder="Nhập tin nhắn..." />
-        <button id="sendChat" class="btn small">Gửi</button>
+        <input id="chatInput" type="text" placeholder="Nhập tin nhắn..." />
+        <button id="sendBtn">Gửi</button>
       </div>
     </div>
 
-    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
     <script src="script_home_pro.js"></script>
   </body>
 </html>
