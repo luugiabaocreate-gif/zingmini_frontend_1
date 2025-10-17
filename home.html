@@ -13,12 +13,26 @@
         💙 ZingMini — <span id="userNameDisplay">Ẩn danh</span>
       </div>
       <nav class="nav">
-        <button class="nav-btn active">Trang chủ</button>
+        <button class="nav-btn active" data-section="home">Trang chủ</button>
+        <button class="nav-btn" data-section="friends">Bạn bè</button>
+        <button class="nav-btn" data-section="games">Game</button>
         <button class="nav-btn" id="logoutBtn">Đăng xuất</button>
       </nav>
     </header>
 
     <main class="container">
+      <aside class="leftcol">
+        <section class="stories-card card">
+          <h3>Stories</h3>
+          <div id="stories" class="stories"></div>
+        </section>
+
+        <section class="friends-card card">
+          <h3>Bạn bè</h3>
+          <ul id="friendsList" class="friends-list"></ul>
+        </section>
+      </aside>
+
       <section class="centercol">
         <div class="post-card">
           <h2>✍️ Viết bài mới</h2>
@@ -37,8 +51,34 @@
         <h3 class="feed-title">🗞️ Bảng tin</h3>
         <div id="feed" class="feed"></div>
       </section>
+
+      <aside class="rightcol">
+        <section class="game-card card">
+          <h3>🎮 Game</h3>
+          <div id="gamesList" class="game-list"></div>
+        </section>
+
+        <section class="info-card card">
+          <h3>Thông tin</h3>
+          <p>
+            ZingMini — chia sẻ cảm xúc, kết nối bạn bè. Phiên bản cổ điển (trắng
+            - xanh).
+          </p>
+        </section>
+      </aside>
     </main>
 
+    <!-- Bong bóng chat -->
+    <div id="chatBubble" class="chat-bubble">
+      <div id="chatHeader">💬 Chat realtime</div>
+      <div id="chatBody" class="chat-body"></div>
+      <div class="chat-input">
+        <input id="chatText" placeholder="Gửi tin..." />
+        <button id="sendChat" class="btn small">Gửi</button>
+      </div>
+    </div>
+
+    <!-- Socket.io + Script -->
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
     <script>
       const API_URL = "https://zingme-backend-16.onrender.com";
@@ -54,22 +94,59 @@
       const nameEl = document.getElementById("userNameDisplay");
       nameEl.textContent = userData?.name || userData?.email || "Ẩn danh";
 
-      // ===== Đăng xuất =====
-      document.getElementById("logoutBtn").addEventListener("click", () => {
-        localStorage.clear();
-        window.location.href = "index.html";
-      });
+      // =======================
+      // 🧩 Friends / Stories / Games
+      // =======================
+      const friends = [
+        { name: "Mai", avatar: "assets/img/avatar1.jpg" },
+        { name: "Tuấn", avatar: "assets/img/avatar2.jpg" },
+        { name: "Phương", avatar: "assets/img/avatar3.jpg" },
+        { name: "Trâm", avatar: "assets/img/avatar4.jpg" },
+      ];
 
-      // ===== Tải danh sách bài viết (mới nhất lên đầu) =====
+      const friendsEl = document.getElementById("friendsList");
+      friendsEl.innerHTML = friends.map((f) => `<li>${f.name}</li>`).join("");
+
+      const storiesEl = document.getElementById("stories");
+      storiesEl.innerHTML = friends
+        .map(
+          (f) => `
+          <div class="story">
+            <img src="${f.avatar}" alt="${f.name}" />
+            <div class="story-name">${f.name}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      const gamesEl = document.getElementById("gamesList");
+      gamesEl.innerHTML = `
+        <div class="game-item">
+          <div>
+            <strong>Puzzle Land</strong>
+            <div class="muted">Thử thách trí tuệ!</div>
+          </div>
+          <div><button class="btn small">Chơi</button></div>
+        </div>
+        <div class="game-item">
+          <div>
+            <strong>Mini Race</strong>
+            <div class="muted">Đua vui cùng bạn bè!</div>
+          </div>
+          <div><button class="btn small">Chơi</button></div>
+        </div>`;
+
+      // =======================
+      // 📰 Load Posts (Newest First)
+      // =======================
       async function loadPosts() {
         const feed = document.getElementById("feed");
         feed.innerHTML = "<p>Đang tải...</p>";
-
         try {
           const res = await fetch(`${API_URL}/posts`);
           let posts = await res.json();
 
-          // ✅ Sắp xếp mới nhất lên đầu
+          // sắp xếp bài mới nhất lên đầu
           posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
           if (!posts.length) {
@@ -88,19 +165,20 @@
                 <div class="post-body">${p.content || ""}</div>
                 ${
                   p.image
-                    ? `<div class="post-img-wrap"><img src="${p.image}" alt="post image"></div>`
+                    ? `<div class="post-img-wrap"><img src="${p.image}" /></div>`
                     : ""
                 }
               </div>`
             )
             .join("");
         } catch (err) {
-          console.error("Lỗi tải bài:", err);
           feed.innerHTML = "<p>Không tải được bài viết 😢</p>";
         }
       }
 
-      // ===== Đăng bài =====
+      // =======================
+      // 🖊️ Đăng bài
+      // =======================
       document
         .getElementById("postForm")
         .addEventListener("submit", async (e) => {
@@ -123,11 +201,50 @@
             document.getElementById("postForm").reset();
             loadPosts();
           } catch (err) {
-            alert("❌ Lỗi đăng bài: " + err.message);
+            alert("❌ Lỗi khi đăng bài: " + err.message);
           }
         });
 
-      // 🚀 Khởi chạy
+      // =======================
+      // 💬 Chat Realtime
+      // =======================
+      const socket = io(API_URL);
+      const chatBody = document.getElementById("chatBody");
+
+      function appendMsg(msg, self) {
+        const div = document.createElement("div");
+        div.className = self ? "msg self" : "msg";
+        div.innerHTML = `<strong>${msg.user}:</strong> ${msg.text} <span class="time">${msg.time}</span>`;
+        chatBody.appendChild(div);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+
+      document.getElementById("sendChat").onclick = () => {
+        const text = document.getElementById("chatText").value.trim();
+        if (!text) return;
+        const msg = {
+          user: userData.name || userData.email,
+          text,
+          time: new Date().toLocaleTimeString(),
+        };
+        socket.emit("send_message", msg);
+        appendMsg(msg, true);
+        document.getElementById("chatText").value = "";
+      };
+
+      socket.on("receive_message", (msg) => appendMsg(msg, false));
+
+      // =======================
+      // 🚪 Logout
+      // =======================
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.clear();
+        window.location.href = "index.html";
+      });
+
+      // =======================
+      // 🚀 Run
+      // =======================
       loadPosts();
     </script>
   </body>
