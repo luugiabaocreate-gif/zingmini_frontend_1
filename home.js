@@ -1,141 +1,196 @@
-// home.js (for home.html)
-(function () {
-  const user = getUser();
-  if (!user || !getToken()) {
-    // not logged => back to login
-    if (location.pathname.indexOf("home.html") !== -1)
-      location.href = "index.html";
-  }
+// home.js - frontend logic for home.html (uses app.js)
+if (!getToken()) {
+  location.href = "index.html";
+}
 
-  // logout
-  document.getElementById("logoutBtn").addEventListener("click", logout);
+const user = getUser() || { name: "Ẩn danh" };
+document.getElementById("logoutBtn").addEventListener("click", logout);
 
-  // mock friends + stories
-  const friends = [
-    { name: "Mai", avatar: "assets/img/avatar1.jpg" },
-    { name: "Tuấn", avatar: "assets/img/avatar2.jpg" },
-    { name: "Phương", avatar: "assets/img/avatar3.jpg" },
-    { name: "Trâm", avatar: "assets/img/avatar4.jpg" },
-  ];
+// sample static friends & games (you can later fetch from API)
+const sampleFriends = [
+  { id: 1, name: "Mai", avatar: "assets/img/avatar1.jpg" },
+  { id: 2, name: "Tuấn", avatar: "assets/img/avatar2.jpg" },
+  { id: 3, name: "Phương", avatar: "assets/img/avatar3.jpg" },
+  { id: 4, name: "Trâm", avatar: "assets/img/avatar4.jpg" },
+];
+const sampleGames = [
+  {
+    id: "race",
+    title: "Mini Race",
+    desc: "Vui chơi cùng bạn bè",
+    url: "https://example.com/game/race",
+  },
+  {
+    id: "puzzle",
+    title: "Puzzle Land",
+    desc: "Vui chơi cùng bạn bè",
+    url: "https://example.com/game/puzzle",
+  },
+];
 
-  // render friends & stories
-  const friendList = document.getElementById("friendList");
-  friends.forEach((f) => {
-    const li = document.createElement("li");
-    li.textContent = f.name;
-    friendList.appendChild(li);
+function renderFriends() {
+  const list = document.getElementById("friendsList");
+  list.innerHTML = sampleFriends
+    .map(
+      (f) =>
+        `<li><a href="#" data-id="${f.id}" class="friend-link">${f.name}</a></li>`
+    )
+    .join("");
+  document.querySelectorAll(".friend-link").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      const id = +el.dataset.id;
+      openFriendWindow(sampleFriends.find((x) => x.id === id));
+    });
   });
+}
 
-  const storiesRow = document.getElementById("storiesRow");
-  friends.forEach((f) => {
-    const el = document.createElement("div");
-    el.className = "story";
-    el.innerHTML = `
-      <a href="#" onclick="return false;">
-        <div class="avatar"><img src="${f.avatar}" alt="${f.name}"></div>
-        <div class="story-name">${f.name}</div>
-      </a>`;
-    storiesRow.appendChild(el);
+function renderGames() {
+  const el = document.getElementById("gamesList");
+  el.innerHTML = sampleGames
+    .map(
+      (g) => `
+    <div class="game-item">
+      <div>
+        <strong>${g.title}</strong>
+        <div class="muted">${g.desc}</div>
+      </div>
+      <div><button class="btn small" data-url="${g.url}">Chơi ngay</button></div>
+    </div>
+  `
+    )
+    .join("");
+  el.querySelectorAll("button[data-url]").forEach((b) => {
+    b.addEventListener("click", () => window.open(b.dataset.url, "_blank"));
   });
+}
 
-  // Post preview
-  const postImage = document.getElementById("postImage");
-  const previewBox = document.getElementById("previewBox");
-  const previewImg = document.getElementById("previewImg");
-  const clearPreview = document.getElementById("clearPreview");
+function renderStories() {
+  const el = document.getElementById("stories");
+  el.innerHTML = sampleFriends
+    .map(
+      (f) => `
+    <div class="story">
+      <img src="${f.avatar}" alt="${f.name}" />
+      <div class="story-name">${f.name}</div>
+    </div>
+  `
+    )
+    .join("");
+  // click to open hero view
+  el.querySelectorAll(".story img").forEach((img, i) => {
+    img.addEventListener("click", () =>
+      alert("Open story: " + sampleFriends[i].name)
+    );
+  });
+}
 
-  postImage.addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) {
-      previewBox.style.display = "none";
+// POSTS (connect to backend /posts)
+async function loadPosts() {
+  try {
+    const posts = await request("/posts", "GET");
+    const container = document.getElementById("posts");
+    if (!posts || posts.length === 0) {
+      container.innerHTML = `<div class="empty">Chưa có bài viết nào 💬</div>`;
       return;
     }
-    const url = URL.createObjectURL(file);
-    previewImg.src = url;
-    previewBox.style.display = "flex";
-  });
-  clearPreview.addEventListener("click", () => {
-    postImage.value = "";
-    previewImg.src = "";
-    previewBox.style.display = "none";
-  });
+    // newest first
+    posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    container.innerHTML = posts
+      .map((p) => {
+        const imgHTML = p.image
+          ? `<div class="post-img-wrap"><img src="${p.image}" alt="post image"/></div>`
+          : "";
+        const author = p.user || "Ẩn danh";
+        const when = new Date(p.createdAt).toLocaleString();
+        return `
+        <article class="post">
+          <div class="post-head">
+            <div><strong>${author}</strong></div>
+            <div class="muted">${when}</div>
+          </div>
+          <div class="post-body">${escapeHtml(p.content || "")}</div>
+          ${imgHTML}
+        </article>
+      `;
+      })
+      .join("");
+  } catch (err) {
+    console.error(err);
+    document.getElementById(
+      "posts"
+    ).innerHTML = `<div class="error">Lỗi tải bài: ${err.message}</div>`;
+  }
+}
 
-  // load feed
-  async function loadPosts() {
-    try {
-      const posts = await request("/posts", "GET");
-      const feed = document.getElementById("feed");
-      feed.innerHTML = "";
-      (posts || [])
-        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-        .forEach((p) => {
-          const node = document.createElement("div");
-          node.className = "feed-item";
-          node.innerHTML = `
-          <div class="meta"><div><strong>${
-            p.user || "Ẩn danh"
-          }</strong></div><div>${new Date(
-            p.createdAt
-          ).toLocaleString()}</div></div>
-          <div class="content">${escapeHtml(p.content || "")}</div>
-          ${
-            p.image
-              ? `<img class="post-img" src="${p.image}" alt="post image"/>`
-              : ""
-          }
-        `;
-          feed.appendChild(node);
-        });
-      if ((posts || []).length === 0) {
-        feed.innerHTML =
-          '<div class="card" style="padding:18px;color:var(--muted)">Chưa có bài viết nào 💬</div>';
-      }
-    } catch (err) {
-      console.error("Load posts error", err);
-      document.getElementById("feed").innerHTML =
-        '<div class="card">Không tải được bảng tin.</div>';
-    }
+function escapeHtml(s) {
+  if (!s) return "";
+  return s.replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[
+        c
+      ])
+  );
+}
+
+// create post with optional image (multipart/form-data)
+document.getElementById("submitPost").addEventListener("click", async () => {
+  const content = document.getElementById("postContent").value.trim();
+  const fileInput = document.getElementById("postImage");
+  const file = fileInput.files[0];
+
+  if (!content && !file) {
+    alert("Vui lòng nhập nội dung hoặc chọn ảnh");
+    return;
   }
 
-  // escape for safety
-  function escapeHtml(str) {
-    return String(str || "").replace(
-      /[&<>"']/g,
-      (m) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        }[m])
-    );
+  const form = new FormData();
+  form.append("user", user.name || "Ẩn danh");
+  form.append("content", content);
+  if (file) form.append("image", file);
+
+  try {
+    await request("/posts", "POST", form, true);
+    document.getElementById("postContent").value = "";
+    fileInput.value = "";
+    await loadPosts();
+  } catch (err) {
+    alert("Không đăng được bài: " + err.message);
   }
+});
 
-  // create post
-  document.getElementById("postBtn").addEventListener("click", async () => {
-    const content = document.getElementById("postContent").value.trim();
-    const file = document.getElementById("postImage").files[0];
-    if (!content && !file) return alert("Bạn cần viết gì đó hoặc chọn ảnh 😅");
+// Open small friend window with actions
+function openFriendWindow(friend) {
+  const ok = confirm(
+    `Bạn: ${friend.name}\n\nChọn OK để mở chat giả lập, Cancel để hủy.`
+  );
+  if (ok) {
+    openChat(friend);
+  }
+}
 
-    const form = new FormData();
-    form.append("user", (user && user.name) || "Ẩn danh");
-    form.append("content", content);
-    if (file) form.append("image", file);
+// Simple chat bubble
+function openChat(friend) {
+  const chat = document.getElementById("chatBubble");
+  chat.style.display = "block";
+  document.getElementById("chatHeader").innerText = `Chat — ${friend.name}`;
+  const body = document.getElementById("chatBody");
+  body.innerHTML = `<div class="msg bot">Xin chào ${friend.name}! (demo chat)</div>`;
+  document.getElementById("sendChat").onclick = () => {
+    const txt = document.getElementById("chatText").value.trim();
+    if (!txt) return;
+    const p = document.createElement("div");
+    p.className = "msg me";
+    p.innerText = txt;
+    body.appendChild(p);
+    document.getElementById("chatText").value = "";
+    body.scrollTop = body.scrollHeight;
+  };
+}
 
-    try {
-      await request("/posts", "POST", form, true);
-      document.getElementById("postContent").value = "";
-      document.getElementById("postImage").value = "";
-      previewImg.src = "";
-      previewBox.style.display = "none";
-      loadPosts();
-    } catch (err) {
-      alert("Không đăng được bài: " + err.message);
-    }
-  });
-
-  // initial
-  loadPosts();
-  window.loadPosts = loadPosts; // for debug
-})();
+// init
+renderFriends();
+renderGames();
+renderStories();
+loadPosts();

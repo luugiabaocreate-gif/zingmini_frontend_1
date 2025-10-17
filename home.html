@@ -1,96 +1,78 @@
 <!DOCTYPE html>
 <html lang="vi">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>ZingMini — Home</title>
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="zing-bg.png" />
   </head>
   <body>
-    <!-- Thanh trên cùng -->
-    <header class="navbar">
-      <h1 class="logo">💜 ZingMini</h1>
-      <nav class="nav-buttons">
-        <button id="homeBtn">Trang chủ</button>
-        <button id="storiesBtn">Stories</button>
-        <button id="friendsBtn">Bạn bè</button>
-        <button id="gamesBtn">Game</button>
-        <button id="logoutBtn" class="logout">Đăng xuất</button>
+    <header class="topbar">
+      <div class="brand">💙 ZingMini</div>
+      <nav class="nav">
+        <button class="nav-btn active" data-section="home">Trang chủ</button>
+        <button class="nav-btn" data-section="friends">Bạn bè</button>
+        <button class="nav-btn" data-section="games">Game</button>
+        <button class="nav-btn" id="logoutBtn">Đăng xuất</button>
       </nav>
     </header>
 
-    <!-- Giao diện 3 cột -->
     <main class="container">
-      <!-- Cột trái -->
-      <aside class="sidebar-left">
-        <h2>Stories</h2>
-        <ul id="storiesList">
-          <li>Mai 🌸 - Vừa đăng story</li>
-          <li>Tuấn ☕ - Check-in cà phê</li>
-          <li>Phương 🐶 - Dẫn chó đi dạo</li>
-        </ul>
-        <h2>Bạn bè</h2>
-        <ul id="friendsList">
-          <li>Mai - Online</li>
-          <li>Tuấn - Offline</li>
-          <li>Phương - Online</li>
-          <li>Trâm - Online</li>
-        </ul>
+      <aside class="leftcol">
+        <section class="stories-card">
+          <h3>Stories</h3>
+          <div id="stories" class="stories"></div>
+        </section>
+
+        <section class="friends-card">
+          <h3>Bạn bè</h3>
+          <ul id="friendsList" class="friends-list"></ul>
+        </section>
       </aside>
 
-      <!-- Cột giữa -->
-      <section class="main-content">
-        <div class="post-box">
+      <section class="centercol">
+        <div class="post-card">
           <h2>✍️ Viết bài mới</h2>
-          <form id="postForm">
-            <textarea id="content" placeholder="Bạn đang nghĩ gì?"></textarea>
-            <input type="file" id="image" accept="image/*" />
-            <button type="submit" id="postBtn">Đăng bài</button>
-          </form>
+          <textarea
+            id="postContent"
+            placeholder="Bạn đang nghĩ gì thế?"
+          ></textarea>
+          <input id="postImage" type="file" accept="image/*" />
+          <div class="row">
+            <button id="submitPost" class="btn primary">Đăng bài</button>
+          </div>
         </div>
 
-        <div class="feed-box">
-          <h3>📰 Bảng tin</h3>
-          <div id="feed" class="feed"></div>
-        </div>
+        <h3 class="feed-title">🗞️ Bảng tin</h3>
+        <div id="posts" class="feed"></div>
       </section>
 
-      <!-- Cột phải -->
-      <aside class="sidebar-right">
-        <div class="game-box">
+      <aside class="rightcol">
+        <section class="game-card">
           <h3>🎮 Game</h3>
-          <div class="game-item">
-            <img src="zing-bg.png" alt="Mini Race" />
-            <p><strong>Mini Race</strong><br />Vui chơi cùng bạn bè</p>
-            <button class="play-btn">Chơi ngay</button>
-          </div>
-          <div class="game-item">
-            <img src="zing-bg.png" alt="Puzzle Land" />
-            <p><strong>Puzzle Land</strong><br />Trí tuệ cực hay</p>
-            <button class="play-btn">Chơi ngay</button>
-          </div>
-        </div>
+          <div class="game-list" id="gamesList"></div>
+        </section>
 
-        <div class="info-box">
-          <h3>ℹ️ Thông tin</h3>
+        <section class="info-card">
+          <h3>Thông tin</h3>
           <p>
-            ZingMini — chia sẻ cảm xúc, kết nối bạn bè. <br />
-            Phiên bản cổ điển (trắng - xanh).
+            ZingMini — chia sẻ cảm xúc, kết nối bạn bè. Phiên bản cổ điển (trắng
+            - xanh).
           </p>
-        </div>
+        </section>
       </aside>
     </main>
 
-    <!-- Popup (dùng cho bạn bè / game / stories) -->
-    <div id="popup" class="popup hidden">
-      <div class="popup-content">
-        <h3 id="popupTitle"></h3>
-        <div id="popupBody"></div>
-        <button id="closePopup">Đóng</button>
+    <div id="chatBubble" class="chat-bubble" style="display: none">
+      <div id="chatHeader">Chat</div>
+      <div id="chatBody" class="chat-body"></div>
+      <div class="chat-input">
+        <input id="chatText" placeholder="Gửi tin..." />
+        <button id="sendChat" class="btn small">Gửi</button>
       </div>
     </div>
 
-    <script src="script_home_pro.js"></script>
+    <script src="app.js"></script>
+    <script src="home.js"></script>
   </body>
 </html>

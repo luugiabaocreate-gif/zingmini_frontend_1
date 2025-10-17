@@ -1,66 +1,67 @@
-// ============================
-// 🌐 API BACKEND
-// ============================
-const API_URL = "https://zingme-backend-16.onrender.com";
+// app.js - ZingMini frontend API helper + auth utilities
+// Nếu backend khác, đổi ở dòng API_BASE
+const API_BASE = "https://zingme-backend-16.onrender.com";
 
-// ============================
-// 🧠 ĐĂNG NHẬP
-// ============================
-document.getElementById("loginBtn").addEventListener("click", async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
-
-  if (!email || !password) {
-    alert("Vui lòng nhập đủ thông tin!");
-    return;
-  }
-
+function saveToken(token) {
+  localStorage.setItem("zing_token", token);
+}
+function getToken() {
+  return localStorage.getItem("zing_token");
+}
+function saveUser(user) {
+  localStorage.setItem("zing_user", JSON.stringify(user));
+}
+function getUser() {
   try {
-    const res = await fetch(`${API_URL}/auth/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
-
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "Lỗi đăng nhập");
-
-    // ✅ Lưu user & token
-    localStorage.setItem("zing_token", data.token);
-    localStorage.setItem("zing_user", JSON.stringify(data.user));
-
-    alert("Đăng nhập thành công 🎉");
-    location.href = "home.html";
-  } catch (err) {
-    alert("❌ " + err.message);
+    return JSON.parse(localStorage.getItem("zing_user"));
+  } catch {
+    return null;
   }
-});
+}
+function logout() {
+  localStorage.removeItem("zing_token");
+  localStorage.removeItem("zing_user");
+  location.href = "index.html";
+}
 
-// ============================
-// ✨ ĐĂNG KÝ
-// ============================
-document.getElementById("registerBtn").addEventListener("click", async () => {
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
+async function request(path, method = "GET", body = null, isForm = false) {
+  const headers = {};
+  if (!isForm) headers["Content-Type"] = "application/json";
+  const token = getToken();
+  if (token) headers["Authorization"] = "Bearer " + token;
 
-  if (!name || !email || !password) {
-    alert("Vui lòng nhập đủ thông tin!");
-    return;
-  }
+  const res = await fetch(API_BASE + path, {
+    method,
+    headers,
+    body: isForm ? body : body ? JSON.stringify(body) : undefined,
+  });
 
+  // if no content
+  if (res.status === 204) return null;
+
+  const text = await res.text();
   try {
-    const res = await fetch(`${API_URL}/auth/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password }),
-    });
-
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "Lỗi đăng ký");
-
-    alert("🎉 Đăng ký thành công! Hãy đăng nhập ngay nhé.");
+    const data = text ? JSON.parse(text) : null;
+    if (!res.ok) {
+      // try common error formats
+      const msg = data?.message || data?.error || text || "Server error";
+      throw new Error(msg);
+    }
+    return data;
   } catch (err) {
-    alert("❌ " + err.message);
+    // if parse failed
+    if (!res.ok) throw new Error(text || "Server error");
+    return text;
   }
-});
+}
+
+/* Auth functions used by login/register pages */
+async function loginUser(email, password) {
+  if (!email || !password) throw new Error("Vui lòng nhập email và mật khẩu");
+  return await request("/auth/login", "POST", { email, password });
+}
+async function registerUser(name, email, password) {
+  if (!name || !email || !password)
+    throw new Error("Vui lòng nhập tên, email và mật khẩu");
+  return await request("/auth/register", "POST", { name, email, password });
+}
