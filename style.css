@@ -1,33 +1,33 @@
-/* 🌈 ZingMini Ultimate Style.css - đẹp lung linh, giữ nguyên bố cục, thêm hiệu ứng 💙 */
+/* 💙 ZingMini Classic Style.css - Bóng Zing Cũ Edition */
 
+/* ----------- ROOT COLORS ----------- */
 :root {
-  --bg: #f3f6fb;
-  --primary: #0078ff;
-  --accent: #00bfff;
-  --muted: #6b7280;
-  --card-bg: #ffffff;
-  --radius: 14px;
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --bg: #eaf3ff;
+  --white: #ffffff;
+  --blue: #0078ff;
+  --blue-light: #46b2ff;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --muted: #555;
 }
 
+/* ----------- RESET & BODY ----------- */
 * {
   box-sizing: border-box;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
 body {
   margin: 0;
-  font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
-  background: linear-gradient(180deg, #f7faff 0%, #eef3f9 100%);
-  color: #111827;
-  overflow-x: hidden;
+  font-family: "Segoe UI", "Poppins", sans-serif;
+  background: var(--bg);
+  color: #222;
 }
 
-/* ======= HEADER ======= */
+/* ----------- HEADER ----------- */
 .topbar {
-  background: linear-gradient(90deg, var(--primary), var(--accent));
+  background: linear-gradient(90deg, var(--blue), var(--blue-light));
   color: white;
-  padding: 14px 24px;
+  padding: 12px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -35,223 +35,205 @@ body {
   position: sticky;
   top: 0;
   z-index: 1000;
-  animation: fadeDown 0.6s ease forwards;
 }
 
-.brand {
-  font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: 0.5px;
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 0.3px;
 }
 
 .nav-btn {
   background: transparent;
   border: none;
   color: white;
-  margin-left: 10px;
+  margin-left: 14px;
   cursor: pointer;
-  font-weight: 500;
+  font-size: 0.95rem;
   opacity: 0.9;
 }
-.nav-btn:hover {
-  opacity: 1;
-  transform: scale(1.05);
-}
+
+.nav-btn:hover,
 .nav-btn.active {
+  opacity: 1;
   text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
-/* ======= LAYOUT ======= */
+/* ----------- LAYOUT GRID ----------- */
 .container {
   display: grid;
-  grid-template-columns: 280px 1fr 280px;
+  grid-template-columns: 270px 1fr 270px;
   gap: 20px;
-  padding: 24px;
-  animation: fadeIn 0.8s ease forwards;
+  padding: 20px;
 }
 
-/* ======= CARD ======= */
+/* ----------- CARD BASE ----------- */
 .card {
-  background: var(--card-bg);
-  border-radius: var(--radius);
+  background: var(--white);
+  border-radius: 12px;
+  padding: 14px;
   box-shadow: var(--shadow);
-  padding: 16px;
-  backdrop-filter: blur(4px);
-}
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  backdrop-filter: blur(3px);
 }
 
-/* ======= STORIES ======= */
+.card h3 {
+  margin-top: 0;
+  color: var(--blue);
+}
+
+/* ----------- PROFILE CARD ----------- */
+.profile-card {
+  text-align: center;
+}
+.avatar-large {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--blue-light);
+  box-shadow: 0 4px 10px rgba(0, 120, 255, 0.3);
+}
+#profileName {
+  margin: 10px 0 8px;
+}
+#editProfileBtn {
+  background: var(--blue);
+  color: white;
+}
+
+/* ----------- FRIENDS ONLINE ----------- */
+.friends-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.friends-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2ecc71;
+  box-shadow: 0 0 6px #2ecc71;
+}
+
+/* ----------- STORIES ----------- */
 .stories {
   display: flex;
   gap: 10px;
   overflow-x: auto;
-  padding: 8px 0;
-  scroll-behavior: smooth;
+  padding: 5px 0;
 }
 .story {
-  width: 80px;
   flex: 0 0 auto;
   text-align: center;
-  transition: transform 0.2s ease;
-}
-.story:hover {
-  transform: scale(1.07);
 }
 .story img {
   width: 68px;
   height: 68px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--accent);
-  box-shadow: 0 0 12px rgba(0, 191, 255, 0.3);
+  border: 2px solid var(--blue-light);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 .story div {
   font-size: 0.85rem;
-  color: #333;
-}
-
-/* ======= FRIENDS ======= */
-.friends-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.online {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 0;
-}
-.online .dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #1ed760;
-  box-shadow: 0 0 6px #1ed760;
-}
-
-/* ======= POSTS ======= */
-.post-card textarea {
-  width: 100%;
-  height: 80px;
-  border-radius: 10px;
-  padding: 10px;
-  border: 1px solid #e5e7eb;
-  font-family: inherit;
-  resize: none;
-  background: #fafcff;
-}
-.post-card textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 8px rgba(0, 191, 255, 0.3);
-}
-.feed .post {
-  padding: 14px 0;
-  border-bottom: 1px solid #f3f4f6;
-  animation: fadeUp 0.5s ease forwards;
-}
-.post-img-wrap img {
-  max-width: 100%;
-  border-radius: 12px;
-  margin-top: 10px;
-  transition: transform 0.3s ease;
-}
-.post-img-wrap img:hover {
-  transform: scale(1.02);
-}
-.post-header {
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-.post-content {
-  font-size: 0.95rem;
-  color: #222;
-}
-
-/* ======= CHAT ======= */
-.chat-bubble {
-  position: fixed;
-  right: 28px;
-  bottom: 28px;
-  width: 330px;
-  border-radius: var(--radius);
-  background: white;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  animation: popIn 0.6s ease;
-}
-#chatHeader {
-  background: linear-gradient(90deg, var(--primary), var(--accent));
-  color: white;
-  padding: 10px 12px;
-  font-weight: 600;
-}
-.chat-body {
-  height: 260px;
-  overflow-y: auto;
-  padding: 10px;
-  background: #fafcff;
-}
-.chat-input {
-  display: flex;
-  border-top: 1px solid #eee;
-}
-.chat-input input {
-  flex: 1;
-  border: none;
-  padding: 10px;
-  outline: none;
-  background: #fff;
-}
-.chat-input button {
-  background: var(--accent);
-  border: none;
-  color: white;
-  padding: 10px 14px;
-  cursor: pointer;
-  font-weight: 600;
-}
-.chat-input button:hover {
-  background: var(--primary);
-}
-
-/* ======= CHAT MESSAGE BUBBLE ======= */
-.msg {
-  background: #e5f2ff;
-  display: inline-block;
-  padding: 8px 12px;
-  border-radius: 14px;
-  margin-bottom: 8px;
-  font-size: 0.95rem;
-  position: relative;
-  animation: fadeUp 0.3s ease;
-}
-.msg.self {
-  background: #d8fddf;
-  text-align: right;
-  align-self: flex-end;
-}
-.msg.self::after {
-  content: "💬";
-  position: absolute;
-  right: -18px;
-  top: -2px;
-  font-size: 0.8rem;
-}
-.msg .time {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--muted);
   margin-top: 4px;
 }
 
-/* ======= GAME ======= */
+/* ----------- STATUS INPUT ----------- */
+.status-card textarea {
+  width: 100%;
+  height: 70px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  resize: none;
+  font-family: inherit;
+  background: #f8fbff;
+}
+.status-card textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 6px rgba(0, 120, 255, 0.3);
+}
+.status-card input[type="file"] {
+  margin-top: 8px;
+}
+
+/* ----------- FEED ----------- */
+.feed .post {
+  border-bottom: 1px solid #eaeaea;
+  padding: 10px 0;
+  animation: fadeIn 0.4s ease;
+}
+.post:last-child {
+  border-bottom: none;
+}
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.post-header img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--blue-light);
+}
+.post-content {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: #333;
+}
+.post-img-wrap img {
+  max-width: 100%;
+  border-radius: 10px;
+  margin-top: 8px;
+  box-shadow: var(--shadow);
+}
+
+/* ----------- FRIEND SUGGESTIONS ----------- */
+.suggest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.suggest-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.suggest-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.suggest-info img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--blue-light);
+}
+.add-friend {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.add-friend:hover {
+  background: var(--blue-light);
+}
+
+/* ----------- GAMES ----------- */
 .game-list {
   display: flex;
   flex-direction: column;
@@ -261,116 +243,123 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  background: #f3f8ff;
   border-radius: 10px;
-  padding: 8px;
-  background: #f8fbff;
+  padding: 6px;
   cursor: pointer;
 }
 .game-item:hover {
-  transform: scale(1.03);
-  background: #e9f6ff;
+  background: #e1f1ff;
+  transform: scale(1.02);
 }
 .game-thumb {
   width: 48px;
   height: 48px;
-  border-radius: 10px;
+  border-radius: 8px;
   object-fit: cover;
 }
 
-/* ======= BUTTONS ======= */
-.btn {
-  background: var(--primary);
+/* ----------- CHAT BUBBLE ----------- */
+.chat-bubble {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 320px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.6s ease;
+}
+.chat-header {
+  background: linear-gradient(90deg, var(--blue), var(--blue-light));
+  color: white;
+  padding: 10px;
+  font-weight: 600;
+}
+.chat-body {
+  height: 260px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #f9fbff;
+}
+.chat-input {
+  display: flex;
+  border-top: 1px solid #eaeaea;
+}
+.chat-input input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  outline: none;
+}
+.chat-input button {
+  background: var(--blue);
   border: none;
   color: white;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: 10px 14px;
   cursor: pointer;
+  font-weight: 600;
 }
-.btn:hover {
-  background: var(--accent);
+.chat-input button:hover {
+  background: var(--blue-light);
 }
-.btn.small {
-  padding: 6px 8px;
+
+/* CHAT MESSAGE */
+.msg {
+  background: #ebf3ff;
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 8px;
   font-size: 0.9rem;
+  position: relative;
 }
-
-/* ======= AUTH PAGE ======= */
-.auth-wrap {
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(
-    circle at top right,
-    var(--accent) 0%,
-    var(--primary) 70%
-  );
+.msg.self {
+  background: #d8fbdc;
+  text-align: right;
+  align-self: flex-end;
 }
-.auth-card {
-  width: 360px;
-  text-align: center;
-  padding: 20px;
-  background: white;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  animation: popIn 0.6s ease;
+.msg .time {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 2px;
 }
-.auth-form input {
-  width: 100%;
-  padding: 10px;
-  margin: 8px 0;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
-  background: #fafcff;
-}
-.auth-form input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 6px rgba(0, 191, 255, 0.4);
-}
-
-/* ======= ANIMATIONS ======= */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes fadeDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes popIn {
-  from {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
   }
 }
 
-/* ======= RESPONSIVE ======= */
+/* ----------- BUTTONS ----------- */
+.btn {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.btn.small {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+.btn:hover {
+  background: var(--blue-light);
+}
+.btn.primary {
+  background: var(--blue);
+}
+
+/* ----------- RESPONSIVE ----------- */
 @media (max-width: 900px) {
   .container {
     grid-template-columns: 1fr;
@@ -380,9 +369,8 @@ body {
     display: none;
   }
   .chat-bubble {
-    width: 100%;
-    right: 0;
-    bottom: 0;
-    border-radius: 0;
+    right: 10px;
+    bottom: 10px;
+    width: 95%;
   }
 }
