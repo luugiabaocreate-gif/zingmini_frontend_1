@@ -1,7 +1,8 @@
 // app.js - ZingMini frontend API helper + auth utilities
-// Nếu backend khác, đổi ở dòng API_BASE
+// Backend chính của bạn
 const API_BASE = "https://zingme-backend-16.onrender.com";
 
+// === Token & User LocalStorage ===
 function saveToken(token) {
   localStorage.setItem("zing_token", token);
 }
@@ -24,6 +25,7 @@ function logout() {
   location.href = "index.html";
 }
 
+// === Generic request ===
 async function request(path, method = "GET", body = null, isForm = false) {
   const headers = {};
   if (!isForm) headers["Content-Type"] = "application/json";
@@ -36,26 +38,23 @@ async function request(path, method = "GET", body = null, isForm = false) {
     body: isForm ? body : body ? JSON.stringify(body) : undefined,
   });
 
-  // if no content
   if (res.status === 204) return null;
-
   const text = await res.text();
+
   try {
     const data = text ? JSON.parse(text) : null;
     if (!res.ok) {
-      // try common error formats
       const msg = data?.message || data?.error || text || "Server error";
       throw new Error(msg);
     }
     return data;
   } catch (err) {
-    // if parse failed
     if (!res.ok) throw new Error(text || "Server error");
     return text;
   }
 }
 
-/* Auth functions used by login/register pages */
+// === Auth ===
 async function loginUser(email, password) {
   if (!email || !password) throw new Error("Vui lòng nhập email và mật khẩu");
   return await request("/auth/login", "POST", { email, password });

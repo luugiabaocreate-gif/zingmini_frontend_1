@@ -25,7 +25,7 @@
 
     <script src="app.js"></script>
     <script>
-      // wire up buttons (uses functions from app.js)
+      // === Đăng nhập ===
       document
         .getElementById("loginBtn")
         .addEventListener("click", async () => {
@@ -33,14 +33,20 @@
           const password = document.getElementById("password").value.trim();
           try {
             const data = await loginUser(email, password);
+
+            // ✅ Đảm bảo luôn có name để không bị "Ẩn danh"
+            const userData = data.user || {};
+            const name = userData.name || data.name || email;
+            saveUser({ ...userData, name });
             saveToken(data.token);
-            saveUser(data.user || { name: data.name || email });
+
             location.href = "home.html";
           } catch (err) {
             alert("Lỗi khi đăng nhập: " + err.message);
           }
         });
 
+      // === Đăng ký ===
       document
         .getElementById("registerBtn")
         .addEventListener("click", async () => {
@@ -55,7 +61,7 @@
           }
         });
 
-      // auto redirect to home if already logged in
+      // === Tự chuyển sang home nếu đã đăng nhập ===
       if (getToken()) {
         location.href = "home.html";
       }
