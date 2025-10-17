@@ -1,5 +1,5 @@
 // 💙 ZingMini Classic - Login/Register Script
-const backendURL = "https://zingme-backend-16.onrender.com";
+const backendURL = "https://zingme-wvnf.onrender.com";
 
 // ---------------- LOGIN ----------------
 document.getElementById("loginBtn").addEventListener("click", async () => {

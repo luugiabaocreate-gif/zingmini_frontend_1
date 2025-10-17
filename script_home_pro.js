@@ -1,6 +1,6 @@
 // 💬 ZingMini Classic Home Script – Realtime & UI Control
 
-const API_URL = "https://zingme-backend-16.onrender.com"; // backend của bạn
+const API_URL = "https://zingme-wvnf.onrender.com"; // backend của bạn
 const socket = io(API_URL);
 
 // ============ LOAD USER ============ //

@@ -1,5 +1,5 @@
 // script_auth.js
-const API_URL = "https://zingme-backend-16.onrender.com";
+const API_URL = "https://zingme-wvnf.onrender.com";
 
 const tabLogin = document.getElementById("tabLogin");
 const tabRegister = document.getElementById("tabRegister");
