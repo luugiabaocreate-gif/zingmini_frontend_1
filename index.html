@@ -6,68 +6,44 @@
     <title>ZingMini — Đăng nhập</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+  <body>
+    <main class="auth-wrap">
+      <div class="card auth-card">
+        <h1 class="brand">💙 ZingMini</h1>
+        <div class="tabs">
+          <button id="tabLogin" class="tab active">Đăng nhập</button>
+          <button id="tabRegister" class="tab">Đăng ký</button>
+        </div>
 
-  <body class="login-page">
-    <div class="login-card">
-      <h1 class="logo">ZingMini <span class="small-heart">💙</span></h1>
-      <p class="subtitle">Thêm bạn thêm vui</p>
+        <form id="loginForm" class="auth-form">
+          <input id="loginEmail" type="email" placeholder="Email" required />
+          <input
+            id="loginPassword"
+            type="password"
+            placeholder="Mật khẩu"
+            required
+          />
+          <button class="btn primary">Đăng nhập</button>
+        </form>
 
-      <input id="name" placeholder="Tên hiển thị (khi đăng ký)" />
-      <input id="email" placeholder="Email" />
-      <input id="password" type="password" placeholder="Mật khẩu" />
+        <form id="registerForm" class="auth-form hidden">
+          <input id="regName" type="text" placeholder="Họ & tên" required />
+          <input id="regEmail" type="email" placeholder="Email" required />
+          <input
+            id="regPassword"
+            type="password"
+            placeholder="Mật khẩu"
+            required
+          />
+          <button class="btn">Đăng ký</button>
+        </form>
 
-      <div class="row">
-        <button id="loginBtn" class="btn primary">Đăng nhập</button>
-        <button id="registerBtn" class="btn accent">Đăng ký</button>
+        <p class="muted">
+          Mới dùng ZingMini? Tạo tài khoản chỉ vài giây thôi 💫
+        </p>
       </div>
+    </main>
 
-      <p class="notice">© 2025 ZingMini. Niềm vui bắt đầu từ đây</p>
-    </div>
-
-    <script src="app.js"></script>
-    <script>
-      // === Đăng nhập ===
-      document
-        .getElementById("loginBtn")
-        .addEventListener("click", async () => {
-          const email = document.getElementById("email").value.trim();
-          const password = document.getElementById("password").value.trim();
-          try {
-            const data = await loginUser(email, password);
-
-            // ✅ Đảm bảo luôn có name và email để không bị "Ẩn danh"
-            const userData = data.user || {};
-            const name = userData.name || data.name || email;
-            const finalUser = { ...userData, name, email };
-
-            saveUser(finalUser);
-            saveToken(data.token);
-
-            location.href = "home.html";
-          } catch (err) {
-            alert("Lỗi khi đăng nhập: " + err.message);
-          }
-        });
-
-      // === Đăng ký ===
-      document
-        .getElementById("registerBtn")
-        .addEventListener("click", async () => {
-          const name = document.getElementById("name").value.trim();
-          const email = document.getElementById("email").value.trim();
-          const password = document.getElementById("password").value.trim();
-          try {
-            await registerUser(name, email, password);
-            alert("Đăng ký thành công — vui lòng đăng nhập!");
-          } catch (err) {
-            alert("Lỗi khi đăng ký: " + err.message);
-          }
-        });
-
-      // === Tự chuyển sang home nếu đã đăng nhập ===
-      if (getToken()) {
-        location.href = "home.html";
-      }
-    </script>
+    <script src="script_auth.js"></script>
   </body>
 </html>

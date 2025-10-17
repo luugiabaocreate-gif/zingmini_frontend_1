@@ -1,47 +1,68 @@
-// ============================
-// 🌐 API BACKEND
-// ============================
+// script_home_pro.js — ZingMini Home Full Realtime Version 💙
+
 const API_URL = "https://zingme-backend-16.onrender.com";
+const socket = io(API_URL, { transports: ["websocket"] });
 
-// ============================
-// 🔐 KIỂM TRA ĐĂNG NHẬP
-// ============================
-const currentUser = JSON.parse(localStorage.getItem("zing_user"));
 const token = localStorage.getItem("zing_token");
+const currentUser = JSON.parse(localStorage.getItem("zing_user"));
 
-if (!currentUser || !token) {
-  alert("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại!");
+if (!token || !currentUser) {
   window.location.href = "index.html";
 }
 
-// ============================
-// 🧠 HIỂN THỊ TÊN NGƯỜI DÙNG
-// ============================
-document.addEventListener("DOMContentLoaded", () => {
-  const nameDisplay = document.getElementById("userNameDisplay");
-  if (nameDisplay) {
-    // Ưu tiên name, nếu không có thì lấy email
-    nameDisplay.textContent =
-      currentUser?.name || currentUser?.email || "Ẩn danh";
-  }
+// Hiển thị tên người dùng
+const userNameDisplay = document.getElementById("userNameDisplay");
+userNameDisplay.textContent = currentUser.name || "Ẩn danh";
+
+// Đăng ký người dùng với server qua socket
+socket.emit("register_user", { name: currentUser.name });
+
+// Gửi tin nhắn
+const chatText = document.getElementById("chatText");
+const sendChat = document.getElementById("sendChat");
+const chatBody = document.getElementById("chatBody");
+
+sendChat.addEventListener("click", () => {
+  const msg = chatText.value.trim();
+  if (!msg) return;
+  socket.emit("send_message", { text: msg, user: currentUser.name });
+  chatText.value = "";
 });
 
-// ============================
-// ✅ ĐĂNG BÀI MỚI
-// ============================
-document.getElementById("postForm").addEventListener("submit", async (e) => {
+// Nhận tin nhắn từ server
+socket.on("receive_message", (data) => {
+  const msgEl = document.createElement("div");
+  msgEl.classList.add("msg");
+  if (data.user === currentUser.name) msgEl.classList.add("self");
+  msgEl.innerHTML = `<b>${data.user}</b>: ${data.text} <span class="time">${data.time}</span>`;
+  chatBody.appendChild(msgEl);
+  chatBody.scrollTop = chatBody.scrollHeight;
+});
+
+// Cập nhật danh sách bạn bè online
+socket.on("online_users", (list) => {
+  const friendsList = document.getElementById("friendsList");
+  friendsList.innerHTML = "";
+  list.forEach((name) => {
+    const li = document.createElement("li");
+    li.classList.add("online");
+    li.innerHTML = `<span class="dot"></span> ${name}`;
+    friendsList.appendChild(li);
+  });
+});
+
+// Xử lý đăng bài
+const postForm = document.getElementById("postForm");
+const feed = document.getElementById("feed");
+
+postForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const content = document.getElementById("content").value.trim();
-  const imageFile = document.getElementById("image").files[0];
-
-  if (!content && !imageFile) {
-    alert("Hãy viết gì đó hoặc chọn ảnh 😅");
-    return;
-  }
+  const image = document.getElementById("image").files[0];
 
   const formData = new FormData();
   formData.append("content", content);
-  if (imageFile) formData.append("image", imageFile);
+  if (image) formData.append("image", image);
 
   try {
     const res = await fetch(`${API_URL}/posts`, {
@@ -51,80 +72,100 @@ document.getElementById("postForm").addEventListener("submit", async (e) => {
       },
       body: formData,
     });
+    const data = await res.json();
+    if (!res.ok) return alert(data.message || "Lỗi khi đăng bài");
 
-    if (!res.ok) throw new Error("Không thể đăng bài 😢");
+    document.getElementById("content").value = "";
+    document.getElementById("image").value = "";
 
-    document.getElementById("postForm").reset();
-    await loadPosts();
+    renderPost(data, true);
   } catch (err) {
-    alert("❌ Lỗi khi đăng bài: " + err.message);
+    console.error(err);
+    alert("Không thể đăng bài.");
   }
 });
 
-// ============================
-// 📰 TẢI DANH SÁCH BÀI VIẾT
-// ============================
+// Lấy danh sách bài viết (mới nhất lên đầu)
 async function loadPosts() {
   try {
     const res = await fetch(`${API_URL}/posts`);
     const posts = await res.json();
-
-    const feed = document.getElementById("feed");
     feed.innerHTML = "";
-
-    if (!posts || posts.length === 0) {
-      feed.innerHTML = `<p>Chưa có bài viết nào 💬</p>`;
-      return;
-    }
-
-    // ✅ Đảo thứ tự: bài mới lên đầu
-    posts.reverse();
-
-    posts.forEach((post) => {
-      const postEl = document.createElement("div");
-      postEl.className = "post";
-
-      const author =
-        post.authorName ||
-        post.user?.name ||
-        currentUser?.name ||
-        currentUser?.email ||
-        "Ẩn danh";
-
-      postEl.innerHTML = `
-        <div class="post-header">
-          <strong>${author}</strong>
-          <span class="post-time">${new Date(
-            post.createdAt
-          ).toLocaleString()}</span>
-        </div>
-        <p>${post.content || ""}</p>
-        ${
-          post.image
-            ? `<img src="${post.image}" alt="Ảnh bài đăng" class="post-image"/>`
-            : ""
-        }
-      `;
-
-      feed.appendChild(postEl);
-    });
+    posts.forEach((post) => renderPost(post, false));
   } catch (err) {
-    console.error("Lỗi khi tải bài viết:", err);
-    document.getElementById("feed").innerHTML =
-      "<p>Không tải được bài viết 😢</p>";
+    console.error(err);
   }
 }
 
-// ============================
-// 🚪 ĐĂNG XUẤT
-// ============================
+// Hiển thị bài viết
+function renderPost(post, prepend = false) {
+  const postEl = document.createElement("div");
+  postEl.classList.add("post");
+  const imageHTML = post.image
+    ? `<div class="post-img-wrap"><img src="${API_URL}${post.image}" alt="ảnh bài viết"/></div>`
+    : "";
+  postEl.innerHTML = `
+    <div class="post-header"><b>${
+      post.user?.name || "Ẩn danh"
+    }</b> <span class="muted">${new Date(
+    post.createdAt
+  ).toLocaleString()}</span></div>
+    <div class="post-content">${post.content || ""}</div>
+    ${imageHTML}
+  `;
+  if (prepend) {
+    feed.insertBefore(postEl, feed.firstChild);
+  } else {
+    feed.appendChild(postEl);
+  }
+}
+
+// Load Story + Game mẫu (hiệu ứng mượt)
+function loadStoriesAndGames() {
+  const stories = document.getElementById("stories");
+  const gamesList = document.getElementById("gamesList");
+
+  const demoStories = [
+    { name: "Mai Linh", img: "https://i.pravatar.cc/150?img=5" },
+    { name: "Huy", img: "https://i.pravatar.cc/150?img=11" },
+    { name: "Phương", img: "https://i.pravatar.cc/150?img=22" },
+    { name: "Quân", img: "https://i.pravatar.cc/150?img=25" },
+  ];
+  stories.innerHTML = demoStories
+    .map(
+      (s) => `
+    <div class="story">
+      <img src="${s.img}" alt="${s.name}" />
+      <div>${s.name}</div>
+    </div>`
+    )
+    .join("");
+
+  const demoGames = [
+    { title: "Zing Speed Mini", img: "https://i.imgur.com/ovE9a8s.png" },
+    { title: "Avatar Life", img: "https://i.imgur.com/DqYFi6Z.png" },
+    { title: "Farm Dream", img: "https://i.imgur.com/1Rx1Z1U.png" },
+  ];
+  gamesList.innerHTML = demoGames
+    .map(
+      (g) => `
+      <div class="game-item">
+        <img src="${g.img}" alt="${g.title}" class="game-thumb" />
+        <div>${g.title}</div>
+      </div>`
+    )
+    .join("");
+}
+
+// Đăng xuất
 document.getElementById("logoutBtn").addEventListener("click", () => {
-  localStorage.removeItem("zing_user");
   localStorage.removeItem("zing_token");
+  localStorage.removeItem("zing_user");
   window.location.href = "index.html";
 });
 
-// ============================
-// 🚀 KHỞI CHẠY
-// ============================
+// Khởi động
 loadPosts();
+loadStoriesAndGames();
+
+console.log("[ZingMini] Home loaded successfully ✨");

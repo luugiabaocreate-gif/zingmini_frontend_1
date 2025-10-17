@@ -2,11 +2,10 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ZingMini — Home</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
     <header class="topbar">
       <div class="brand">
@@ -23,18 +22,18 @@
     <main class="container">
       <aside class="leftcol">
         <section class="stories-card card">
-          <h3>Stories</h3>
+          <h3>📸 Stories</h3>
           <div id="stories" class="stories"></div>
         </section>
 
         <section class="friends-card card">
-          <h3>Bạn bè</h3>
+          <h3>👫 Bạn bè</h3>
           <ul id="friendsList" class="friends-list"></ul>
         </section>
       </aside>
 
       <section class="centercol">
-        <div class="post-card">
+        <div class="post-card card">
           <h2>✍️ Viết bài mới</h2>
           <form id="postForm">
             <textarea
@@ -47,8 +46,7 @@
             </div>
           </form>
         </div>
-
-        <h3 class="feed-title">🗞️ Bảng tin</h3>
+        <h3 class="feed-title">📰 Bảng tin</h3>
         <div id="feed" class="feed"></div>
       </section>
 
@@ -57,195 +55,23 @@
           <h3>🎮 Game</h3>
           <div id="gamesList" class="game-list"></div>
         </section>
-
         <section class="info-card card">
-          <h3>Thông tin</h3>
-          <p>
-            ZingMini — chia sẻ cảm xúc, kết nối bạn bè. Phiên bản cổ điển (trắng
-            - xanh).
-          </p>
+          <h3>ℹ️ Thông tin</h3>
+          <p>ZingMini — chia sẻ cảm xúc, kết nối bạn bè 💬</p>
         </section>
       </aside>
     </main>
 
-    <!-- Bong bóng chat -->
     <div id="chatBubble" class="chat-bubble">
       <div id="chatHeader">💬 Chat realtime</div>
       <div id="chatBody" class="chat-body"></div>
       <div class="chat-input">
-        <input id="chatText" placeholder="Gửi tin..." />
+        <input id="chatText" placeholder="Nhập tin nhắn..." />
         <button id="sendChat" class="btn small">Gửi</button>
       </div>
     </div>
 
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
-    <script>
-      const API_URL = "https://zingme-backend-16.onrender.com";
-
-      function safeParse(s) {
-        try {
-          return JSON.parse(s);
-        } catch {
-          return null;
-        }
-      }
-
-      async function ensureUserFromToken() {
-        const token = localStorage.getItem("zing_token");
-        const localUser = safeParse(localStorage.getItem("zing_user"));
-        if (!token) {
-          alert("Phiên đã hết. Vui lòng đăng nhập lại!");
-          window.location.href = "index.html";
-          return null;
-        }
-        try {
-          const resp = await fetch(API_URL + "/auth/me", {
-            headers: { Authorization: "Bearer " + token },
-          });
-          if (!resp.ok) {
-            if (localUser) return localUser;
-            window.location.href = "index.html";
-            return null;
-          }
-          const data = await resp.json();
-          const profile = data.user || data;
-          const normalized = {
-            ...profile,
-            name:
-              profile.name || profile.username || profile?.email || "Ẩn danh",
-            email: profile.email || "",
-          };
-          localStorage.setItem("zing_user", JSON.stringify(normalized));
-          return normalized;
-        } catch {
-          return localUser || null;
-        }
-      }
-
-      (async function init() {
-        const user = await ensureUserFromToken();
-        if (!user) return;
-
-        // hiển thị tên
-        document.getElementById("userNameDisplay").textContent =
-          user.name || user.email || "Ẩn danh";
-
-        // bạn bè / story / game mẫu
-        const friends = [
-          { name: "Mai" },
-          { name: "Tuấn" },
-          { name: "Phương" },
-          { name: "Trâm" },
-        ];
-        document.getElementById("friendsList").innerHTML = friends
-          .map((f) => `<li>${f.name}</li>`)
-          .join("");
-        document.getElementById("stories").innerHTML = friends
-          .map(
-            (f) =>
-              `<div class="story"><div class="story-name">${f.name}</div></div>`
-          )
-          .join("");
-        document.getElementById("gamesList").innerHTML = `
-          <div class="game-item"><strong>Puzzle Land</strong></div>
-          <div class="game-item"><strong>Mini Race</strong></div>
-        `;
-
-        // logout
-        document.getElementById("logoutBtn").onclick = () => {
-          localStorage.clear();
-          window.location.href = "index.html";
-        };
-
-        // posts
-        async function loadPosts() {
-          const feed = document.getElementById("feed");
-          feed.innerHTML = "<p>Đang tải...</p>";
-          try {
-            const res = await fetch(API_URL + "/posts");
-            let posts = await res.json();
-            posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-            feed.innerHTML = posts
-              .map(
-                (p) => `
-                <div class="post">
-                  <div class="post-head">
-                    <strong>${p.user?.name || "Ẩn danh"}</strong>
-                    <span>${new Date(p.createdAt).toLocaleString()}</span>
-                  </div>
-                  <div class="post-body">${p.content || ""}</div>
-                  ${
-                    p.image
-                      ? `<div class="post-img-wrap"><img src="${p.image}"/></div>`
-                      : ""
-                  }
-                </div>`
-              )
-              .join("");
-          } catch {
-            feed.innerHTML = "<p>Không tải được bài viết 😢</p>";
-          }
-        }
-
-        document
-          .getElementById("postForm")
-          .addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const content = document.getElementById("content").value.trim();
-            const file = document.getElementById("image").files[0];
-            if (!content && !file) return alert("Hãy viết gì đó!");
-
-            const fd = new FormData();
-            fd.append("content", content);
-            if (file) fd.append("image", file);
-
-            await fetch(API_URL + "/posts", {
-              method: "POST",
-              headers: {
-                Authorization: "Bearer " + localStorage.getItem("zing_token"),
-              },
-              body: fd,
-            });
-            document.getElementById("postForm").reset();
-            loadPosts();
-          });
-
-        // CHAT realtime
-        const socket = io(API_URL);
-        const chatBody = document.getElementById("chatBody");
-        const chatInput = document.getElementById("chatText");
-
-        // ✅ gửi danh tính người dùng ngay khi connect
-        socket.emit("register_user", {
-          name: user.name || user.email || "Ẩn danh",
-        });
-
-        function appendMsg(msg, self = false) {
-          const d = document.createElement("div");
-          d.className = self ? "msg self" : "msg";
-          d.innerHTML = `<strong>${msg.user}:</strong> ${msg.text} <span class="time">${msg.time}</span>`;
-          chatBody.appendChild(d);
-          chatBody.scrollTop = chatBody.scrollHeight;
-        }
-
-        document.getElementById("sendChat").onclick = () => {
-          const text = chatInput.value.trim();
-          if (!text) return;
-          const msg = {
-            text,
-            time: new Date().toLocaleTimeString(),
-          };
-          socket.emit("send_message", msg);
-          chatInput.value = "";
-        };
-
-        socket.on("receive_message", (msg) => {
-          const self = msg.user === (user.name || user.email);
-          appendMsg(msg, self);
-        });
-
-        loadPosts();
-      })();
-    </script>
+    <script src="script_home_pro.js"></script>
   </body>
 </html>
