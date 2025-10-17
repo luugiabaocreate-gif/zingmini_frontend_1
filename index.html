@@ -6,6 +6,7 @@
     <title>ZingMini — Đăng nhập</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body class="login-page">
     <div class="login-card">
       <h1 class="logo">ZingMini <span class="small-heart">💙</span></h1>
@@ -34,10 +35,12 @@
           try {
             const data = await loginUser(email, password);
 
-            // ✅ Đảm bảo luôn có name để không bị "Ẩn danh"
+            // ✅ Đảm bảo luôn có name và email để không bị "Ẩn danh"
             const userData = data.user || {};
             const name = userData.name || data.name || email;
-            saveUser({ ...userData, name });
+            const finalUser = { ...userData, name, email };
+
+            saveUser(finalUser);
             saveToken(data.token);
 
             location.href = "home.html";
