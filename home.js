@@ -26,6 +26,12 @@ const sampleGames = [
     desc: "Vui chơi cùng bạn bè",
     url: "https://example.com/game/puzzle",
   },
+  {
+    id: "opposition",
+    title: "Plant VS Zombies",
+    desc: "Vui chơi cùng bạn bè",
+    url: "https://example.com/game/opposition",
+  },
 ];
 
 function renderFriends() {
