@@ -6,9 +6,12 @@
     <title>ZingMini — Home</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
     <header class="topbar">
-      <div class="brand">💙 ZingMini</div>
+      <div class="brand">
+        💙 ZingMini — <span id="userNameDisplay">Ẩn danh</span>
+      </div>
       <nav class="nav">
         <button class="nav-btn active" data-section="home">Trang chủ</button>
         <button class="nav-btn" data-section="friends">Bạn bè</button>
@@ -18,42 +21,47 @@
     </header>
 
     <main class="container">
+      <!-- Cột trái -->
       <aside class="leftcol">
-        <section class="stories-card">
+        <section class="stories-card card">
           <h3>Stories</h3>
           <div id="stories" class="stories"></div>
         </section>
 
-        <section class="friends-card">
+        <section class="friends-card card">
           <h3>Bạn bè</h3>
           <ul id="friendsList" class="friends-list"></ul>
         </section>
       </aside>
 
+      <!-- Giữa -->
       <section class="centercol">
         <div class="post-card">
           <h2>✍️ Viết bài mới</h2>
-          <textarea
-            id="postContent"
-            placeholder="Bạn đang nghĩ gì thế?"
-          ></textarea>
-          <input id="postImage" type="file" accept="image/*" />
-          <div class="row">
-            <button id="submitPost" class="btn primary">Đăng bài</button>
-          </div>
+          <form id="postForm">
+            <textarea
+              id="content"
+              placeholder="Bạn đang nghĩ gì thế?"
+            ></textarea>
+            <input id="image" type="file" accept="image/*" />
+            <div class="row">
+              <button type="submit" class="btn primary">Đăng bài</button>
+            </div>
+          </form>
         </div>
 
         <h3 class="feed-title">🗞️ Bảng tin</h3>
-        <div id="posts" class="feed"></div>
+        <div id="feed" class="feed"></div>
       </section>
 
+      <!-- Cột phải -->
       <aside class="rightcol">
-        <section class="game-card">
+        <section class="game-card card">
           <h3>🎮 Game</h3>
-          <div class="game-list" id="gamesList"></div>
+          <div id="gamesList" class="game-list"></div>
         </section>
 
-        <section class="info-card">
+        <section class="info-card card">
           <h3>Thông tin</h3>
           <p>
             ZingMini — chia sẻ cảm xúc, kết nối bạn bè. Phiên bản cổ điển (trắng
@@ -63,6 +71,7 @@
       </aside>
     </main>
 
+    <!-- Chat nổi (chưa kích hoạt) -->
     <div id="chatBubble" class="chat-bubble" style="display: none">
       <div id="chatHeader">Chat</div>
       <div id="chatBody" class="chat-body"></div>
@@ -73,6 +82,195 @@
     </div>
 
     <script src="app.js"></script>
-    <script src="home.js"></script>
+    <script>
+      const API_URL = "https://zingme-backend-16.onrender.com";
+
+      // =========================
+      // 🔐 KIỂM TRA ĐĂNG NHẬP
+      // =========================
+      const currentUser = JSON.parse(localStorage.getItem("zing_user"));
+      const token = localStorage.getItem("zing_token");
+
+      if (!currentUser || !token) {
+        alert("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại!");
+        window.location.href = "index.html";
+      }
+
+      // Hiển thị tên người dùng
+      document.addEventListener("DOMContentLoaded", () => {
+        const nameDisplay = document.getElementById("userNameDisplay");
+        if (nameDisplay) {
+          nameDisplay.textContent = currentUser?.name || "Ẩn danh";
+        }
+      });
+
+      // =========================
+      // 🧑‍🤝‍🧑 FRIENDS & STORIES
+      // =========================
+      const sampleFriends = [
+        { id: 1, name: "Mai", avatar: "assets/img/avatar1.jpg" },
+        { id: 2, name: "Tuấn", avatar: "assets/img/avatar2.jpg" },
+        { id: 3, name: "Phương", avatar: "assets/img/avatar3.jpg" },
+        { id: 4, name: "Trâm", avatar: "assets/img/avatar4.jpg" },
+      ];
+
+      function renderFriends() {
+        const list = document.getElementById("friendsList");
+        list.innerHTML = sampleFriends
+          .map((f) => `<li>${f.name}</li>`)
+          .join("");
+      }
+
+      function renderStories() {
+        const el = document.getElementById("stories");
+        el.innerHTML = sampleFriends
+          .map(
+            (f) => `
+          <div class="story">
+            <img src="${f.avatar}" alt="${f.name}" />
+            <div class="story-name">${f.name}</div>
+          </div>`
+          )
+          .join("");
+      }
+
+      // =========================
+      // 🎮 GAMES
+      // =========================
+      const sampleGames = [
+        {
+          id: "race",
+          title: "Mini Race",
+          desc: "Vui chơi cùng bạn bè",
+          url: "https://example.com/game/race",
+        },
+        {
+          id: "puzzle",
+          title: "Puzzle Land",
+          desc: "Thử thách trí tuệ!",
+          url: "https://example.com/game/puzzle",
+        },
+      ];
+
+      function renderGames() {
+        const el = document.getElementById("gamesList");
+        el.innerHTML = sampleGames
+          .map(
+            (g) => `
+          <div class="game-item">
+            <div>
+              <strong>${g.title}</strong>
+              <div class="muted">${g.desc}</div>
+            </div>
+            <div><button class="btn small" data-url="${g.url}">Chơi ngay</button></div>
+          </div>`
+          )
+          .join("");
+        el.querySelectorAll("button[data-url]").forEach((b) =>
+          b.addEventListener("click", () =>
+            window.open(b.dataset.url, "_blank")
+          )
+        );
+      }
+
+      // =========================
+      // 📰 BÀI VIẾT
+      // =========================
+      async function loadPosts() {
+        try {
+          const res = await fetch(`${API_URL}/posts`);
+          const posts = await res.json();
+
+          const feed = document.getElementById("feed");
+          feed.innerHTML = "";
+
+          if (!posts || posts.length === 0) {
+            feed.innerHTML = `<div class="empty">Chưa có bài viết nào 💬</div>`;
+            return;
+          }
+
+          posts
+            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+            .forEach((post) => {
+              const postEl = document.createElement("div");
+              postEl.className = "post";
+
+              postEl.innerHTML = `
+                <div class="post-header">
+                  <strong>${
+                    post.user?.name || post.authorName || "Ẩn danh"
+                  }</strong>
+                  <span class="post-time">${new Date(
+                    post.createdAt
+                  ).toLocaleString()}</span>
+                </div>
+                <p>${post.content || ""}</p>
+                ${
+                  post.image
+                    ? `<img src="${post.image}" alt="Ảnh bài đăng" class="post-image"/>`
+                    : ""
+                }
+              `;
+              feed.appendChild(postEl);
+            });
+        } catch (err) {
+          console.error("Lỗi khi tải bài viết:", err);
+        }
+      }
+
+      // =========================
+      // ✅ ĐĂNG BÀI MỚI
+      // =========================
+      document
+        .getElementById("postForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const content = document.getElementById("content").value.trim();
+          const imageFile = document.getElementById("image").files[0];
+
+          if (!content && !imageFile) {
+            alert("Hãy viết gì đó hoặc chọn ảnh 😅");
+            return;
+          }
+
+          const formData = new FormData();
+          formData.append("content", content);
+          if (imageFile) formData.append("image", imageFile);
+
+          try {
+            const res = await fetch(`${API_URL}/posts`, {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
+              body: formData,
+            });
+
+            if (!res.ok) throw new Error("Không thể đăng bài 😢");
+
+            document.getElementById("postForm").reset();
+            await loadPosts();
+          } catch (err) {
+            alert("❌ Lỗi khi đăng bài: " + err.message);
+          }
+        });
+
+      // =========================
+      // 🚪 ĐĂNG XUẤT
+      // =========================
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("zing_user");
+        localStorage.removeItem("zing_token");
+        window.location.href = "index.html";
+      });
+
+      // =========================
+      // 🚀 KHỞI CHẠY
+      // =========================
+      renderFriends();
+      renderStories();
+      renderGames();
+      loadPosts();
+    </script>
   </body>
 </html>
