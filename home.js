@@ -32,6 +32,12 @@ const sampleGames = [
     desc: "Vui chơi cùng bạn bè",
     url: "https://example.com/game/opposition",
   },
+  {
+    id: "trade",
+    title: "Hàng Rong",
+    desc: "Vui chơi cùng bạn bè",
+    url: "https://example.com/game/trade",
+  },
 ];
 
 function renderFriends() {
