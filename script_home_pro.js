@@ -20,7 +20,9 @@ if (!currentUser || !token) {
 document.addEventListener("DOMContentLoaded", () => {
   const nameDisplay = document.getElementById("userNameDisplay");
   if (nameDisplay) {
-    nameDisplay.textContent = currentUser?.name || "Ẩn danh";
+    // Ưu tiên name, nếu không có thì lấy email
+    nameDisplay.textContent =
+      currentUser?.name || currentUser?.email || "Ẩn danh";
   }
 });
 
@@ -70,13 +72,28 @@ async function loadPosts() {
     const feed = document.getElementById("feed");
     feed.innerHTML = "";
 
+    if (!posts || posts.length === 0) {
+      feed.innerHTML = `<p>Chưa có bài viết nào 💬</p>`;
+      return;
+    }
+
+    // ✅ Đảo thứ tự: bài mới lên đầu
+    posts.reverse();
+
     posts.forEach((post) => {
       const postEl = document.createElement("div");
       postEl.className = "post";
 
+      const author =
+        post.authorName ||
+        post.user?.name ||
+        currentUser?.name ||
+        currentUser?.email ||
+        "Ẩn danh";
+
       postEl.innerHTML = `
         <div class="post-header">
-          <strong>${post.authorName || "Ẩn danh"}</strong>
+          <strong>${author}</strong>
           <span class="post-time">${new Date(
             post.createdAt
           ).toLocaleString()}</span>
@@ -93,6 +110,8 @@ async function loadPosts() {
     });
   } catch (err) {
     console.error("Lỗi khi tải bài viết:", err);
+    document.getElementById("feed").innerHTML =
+      "<p>Không tải được bài viết 😢</p>";
   }
 }
 
